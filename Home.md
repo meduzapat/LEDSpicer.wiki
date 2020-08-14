@@ -28,7 +28,7 @@ I'm really bad at naming things, so I normally ask my wife for cool names for my
 * [Ultimarc NanoLed](http://www.ultimarc.com/nanoled.html) (60 LEDs (Experimental).
 * [Ultimarc PAC Drive](http://www.ultimarc.com/pacdrive.html) (16 LEDs). 
 * [GGG Led-Wiz](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239) (32 LEDs).
-* [WolfWare Tech Howler](http://www.wolfwareeng.com) (96 LEDs) *discontinued link broken*.
+* [WolfWare Tech Howler](http://www.wolfwareeng.com) (96 LEDs) *discontinued link broken*.<br>
 Check the [Devices](Devices) section for more info.
 
 ## Some features
