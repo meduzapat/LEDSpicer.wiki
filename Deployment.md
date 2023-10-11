@@ -13,7 +13,7 @@ To upgrade LEDSpicer, follow the installation steps.
     - `prefix=/usr`
     - Configs are located in `/etc`
 
-Adjust assumptions if needed for your system.
+_These assumptions are for this example, please adjust the values for your system, you can use any place you find correct for your prefix and etc directories._
 
 Install from the PPA (Ubuntu and derivatives only) or build from source code.
 
