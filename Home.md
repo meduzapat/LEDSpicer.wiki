@@ -1,4 +1,4 @@
-# LEDSpicer - Illuminate Your Arcade Experience
+#LEDSpicer - Illuminate Your Arcade Experience
 
 Welcome to the vibrant world of LEDSpicer – where creativity meets illumination in the realm of arcade cabinets and LED projects!
 
