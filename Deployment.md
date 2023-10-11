@@ -49,7 +49,7 @@ sudo apt install libpulse-dev -y
 # optional for raspberry GPIO plugin:
 sudo apt-get install pigpio
 ```
-## Installing
+## Compiling
 ### Get the code
 Two options
 
@@ -86,7 +86,6 @@ Run:
 ./configure CXXFLAGS='-g0 -O3' --prefix=/usr --sysconfdir=/etc 
 ```
 _Don't forget to add the devices here._
-
 
 **Possible errors:**
 
@@ -163,6 +162,9 @@ If you get an error, go back to step #1 and check you don't missed anything, or 
 ```sh
 make
 ```
+
+## Installing
+
 Install
 ```sh
 sudo make install
