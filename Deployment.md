@@ -1,52 +1,93 @@
 # Building LEDSpicer
 
-##Preparing
+## Preparing
 
-###Upgrading
+### Upgrading
 
-To upgrade ledspicer simply follow the installation steps.
+To upgrade LEDSpicer, follow the installation steps outlined below.
 
-###Assumptions
-* You have an updated version of the OS that supports C++11.
-* You have updated libraries.
-* Installation directories are:
-    * prefix=/usr
-    * configs are located on /etc
+### Assumptions
+- Ensure you have an updated version of the OS that supports C++11.
+- Confirm that your libraries are up to date.
+- Verify the following installation directories:
+    - `prefix=/usr`
+    - Configuration files are located in `/etc`
 
-If any of these assumptions is different for your system, change whatever is necessary.
+If any of these assumptions are different for your system, make the necessary adjustments.
 
-The easy way is to install from the PPA providing binary packages in DEB format for PC and arm.
-Or you can build it from source code.
+For a convenient installation, you can use the PPA (Personal Package Archive), providing binary packages in DEB format for PC and ARM. Alternatively, you can build LEDSpicer from the source code.
 
-###Install from PPA (Ubuntu and derivatives only)
+### Install from PPA (Ubuntu and derivatives only)
 Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
 
-###Install from source:
+### Install from source:
 
-###Needed programs and libraries
-####Essential:
-	build-essential (with a C++11 compiler)
-    pkg-config
-    autoconf (autotools)
-    libtool (name maybe different for other distributions)
-    aclocal
+### Needed programs and libraries
+#### Essential:
+- `build-essential` (includes a C++11 compiler)
+- `pkg-config`
+- `autoconf` (autotools)
+- `libtool` (name may vary for other distributions)
+- `aclocal`
 
-*I found that different distros install or not this programs by default, if not, I added an error / solution section.*
+*Note: I observed that different distros may or may not install these programs by default. If not installed, refer to the error/solution section.*
 
-####Libraries:
-	libusb-1.0
-	tinyxml2 6.0
-    libpulse-dev (for pulseaudio plugin)
-    libpthread-stubs0-dev
-     libpigpio-dev
+#### Libraries:
+- `libusb-1.0`
+- `tinyxml2 6.0`
+- `libpulse-dev` (for PulseAudio plugin)
+- `libpthread-stubs0-dev`
+- `libpigpio-dev`
 
+# Building LEDSpicer
 
-Debian/Ubuntu based systems just get them by:
+## Preparing
+
+### Upgrading
+
+To upgrade LEDSpicer, follow the installation steps.
+
+### Assumptions
+- Updated OS supporting C++11
+- Updated libraries
+- Installation directories:
+    - `prefix=/usr`
+    - Configs are located in `/etc`
+
+Adjust assumptions if needed for your system.
+
+Install from the PPA (Ubuntu and derivatives only) or build from source code.
+
+### Install from PPA (Ubuntu and derivatives only)
+Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
+
+### Install from source
+
+#### Needed programs and libraries
+
+**Essential:**
+- `build-essential` (with a C++11 compiler)
+- `pkg-config`
+- `autoconf` (autotools)
+- `libtool` (name may differ for other distributions)
+- `aclocal`
+
+*Note: Distros may or may not install these programs by default. If not, refer to the error/solution section.*
+
+**Libraries:**
+- `libusb-1.0`
+- `tinyxml2 6.0`
+- `libpulse-dev` (for PulseAudio plugin)
+- `libpthread-stubs0-dev`
+- `libpigpio-dev` (for RaspberryPi plugin)
+
+Debian/Ubuntu-based systems can install them using:
 ```sh
 sudo apt install build-essential pkg-config libtool libtinyxml2-dev libusb-1.0-0-dev libpthread-stubs0-dev -y
-#optional for pulseaudio plugin:
+# optional for pulseaudio plugin:
 sudo apt install libpulse-dev -y
 ```
+
 Check the version of tinyxml, it should be 6 or more
 use this command to find it:
 ```sh
@@ -57,17 +98,18 @@ for raspberry GPIO install this:
 sudo apt-get install pigpio
 ```
 
-##Installing
-###Get the code
+## Installing
+### Get the code
 Two options
-1 git clone https://github.com/meduzapat/LEDSpicer.git OR git clone [https://git.code.sf.net/p/ledspicer/code ledspicer-code](https://git.code.sf.net/p/ledspicer/code ledspicer-code) you will need git
+1 git clone https://github.com/meduzapat/LEDSpicer.git
+you will need git
 ```sh
 sudo apt install git -y
 ```
 2 download the tar.gz file and decompress
 Is up to you, both ways will retrieve the same code.
 
-###Prepare tools
+### Prepare tools
 **1**. Run autogen to generate configure script.
 ```sh
 cd LEDSpicer # (or whatever the name you used to get the source code)
@@ -109,9 +151,9 @@ error:
 ```sh
 configure: error: pigpio.h header not found.
 ```
-solution:
+Solution:
 install the raspberry library.
-error:
+Error:
 ```
  ./autogen.sh
 configure.ac:1: error: Autoconf version 2.71 or higher is required
@@ -198,32 +240,32 @@ to test a profile run:
 ledspicerd -p default  # change default with any other profile.
 ```
 
-##Uninstalling
+## Uninstalling
 Then from the installation directory:
 ```sh
 sudo make uninstall
 ```
 
 ## (Very Optional) Running as Root at boot.
-If you really want to run ledspicerd at boot AS root you can use the service file I added to the example's directory, just keep in mind that the pulseaudio plugin will not work on a multi user environment.
+If you really want to run ledspicerd at boot AS root you can use the service file I added to the example's directory, just keep in mind that the pulseaudio plugin will not work on a multi-user environment.
 ```sh
 sudo cp /usr/share/doc/ledspicer/examples/ledspicerd.service /etc/systemd/system
 sudo systemctl enable ledspicerd.service
 ```
 After that ledspicerd will load on boot as root.
-you can start/stop or restart it with:
+You can start/stop or restart it with:
 ```sh
 sudo service ledspicerd start
 sudo service ledspicerd stop
 sudo service ledspicerd restart
 ```
 
-##Issues
-###Stretch based retropie
+## Issues
+### Stretch based retropie
 I found that on raspberry pi based systems sometimes the libraries are not at the last version, for example the tinyxml2 provided is 4.x and ledspicer needs 6.x
 To solve this, you can download the tinyxml code and compile it over the other and then edit the tinyxml2.pc file to match the version and new path, or get an already compiled package for rpi.
 [For more details click here](https://sourceforge.net/p/ledspicer/wiki/Issues%20with%20tinyxml2%20on%20retroarch/)
-###Running LEDSpicer as root
+### Running LEDSpicer as root
 I found an issue if you run the program as root, the pulseaudio plugin gets no input, that is because the user and root are different users, I'm working to solve this by added the user ID on the config and relax the running user to that user, but for now the only two solutions are: run the program as the user, or run pulseaudio system-wide.
-###Running LEDSpicer as non-root
+### Running LEDSpicer as non-root
 If you run the program as a normal user, you will need to give rights to your user to access any hardware you want to use, USB is mandatory, then inputs devices if you use the input plugins, if you get an error about not opening a device most likely is rights or wrong config.
