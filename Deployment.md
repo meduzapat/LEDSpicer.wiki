@@ -46,27 +46,20 @@ Debian/Ubuntu-based systems can install them using:
 sudo apt install build-essential pkg-config libtool libtinyxml2-dev libusb-1.0-0-dev libpthread-stubs0-dev -y
 # optional for pulseaudio plugin:
 sudo apt install libpulse-dev -y
-```
-
-Check the version of tinyxml, it should be 6 or more
-use this command to find it:
-```sh
-pkg-config --short-errors --modversion tinyxml2
-```
-for raspberry GPIO install this:
-```sh
+# optional for raspberry GPIO plugin:
 sudo apt-get install pigpio
 ```
-
 ## Installing
 ### Get the code
 Two options
-It is up to you, both ways will retrieve the same code.
+
 1.  _(recommended)_ git
     1. You will need git
     2. `sudo apt install git -y`
-    3. git clone https://github.com/meduzapat/LEDSpicer.git
+    3. `git clone https://github.com/meduzapat/LEDSpicer.git`
 2. download the tar.gz file and decompress
+
+_It is up to you, both ways will retrieve the same code._
 
 ### Prepare tools
 **1**. Run autogen to generate configure script.
@@ -74,19 +67,22 @@ It is up to you, both ways will retrieve the same code.
 cd LEDSpicer # (or whatever the name you used to get the source code)
 ./autogen.sh
 ```
-**2**. Then run configure, the prefix and systconf can be other directories, I just used the most common ones.
-You will need to add here any controller hardware you want to include (you can add multiple controllers):
+**2**. Then run configure, the prefix and systconf can be other directories.
+I just used the most common ones.
+You will need to add here any LED controller hardware you want to include (you can add multiple controllers):
 
-* --enable-nanoled        Enables the output plugin nanoled \[default=no]
-* --enable-pacdrive       Enables the output plugin pacdrive \[default=no]
-* --enable-pacled64       Enables the output plugin pacled64 \[default=no]
-* --enable-ultimateio     Enables the output plugin ultimateio \[default=no]
-* --enable-ledwiz32       Enables the output plugin ledwiz32 \[default=no]
-*  --enable-howler        Enables the output plugin WolfWare Tech Holder \[default=no]
-* --enable-raspberrypi  Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
+* `--enable-nanoled` Enables the output plugin nanoled \[default=no]
+* `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
+* `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
+* `--enable-ultimateio` Enables the output plugin ultimateio \[default=no]
+* `--enable-ledwiz32` Enables the output plugin ledwiz32 \[default=no]
+* `--enable-howler` Enables the output plugin WolfWare Tech Holder \[default=no]
+* `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
+* `--enable-adalight` Enables the output plugin Adalight \[default=no]
 
 **Possible errors:**
-error:
+
+- Error:
 ```sh
 ./autogen.sh 
 configure.ac:24: error: possibly undefined macro: AC_LIBTOOL_DLOPEN
@@ -94,60 +90,72 @@ configure.ac:24: error: possibly undefined macro: AC_LIBTOOL_DLOPEN
       See the Autoconf documentation.
 autoreconf: /usr/bin/autoconf failed with exit status: 1
 ```
-solution:
+- Solution:
 ```sh
 apt install libtool
 ```
-error:
+- Error:
 ```
 bash: pkg-config: command not found
 ```
-solution:
+- Solution:
 ```sh
 apt install pkg-config
 ```
-error:
+- error:
 ```sh
 configure: error: pigpio.h header not found.
 ```
-Solution:
+- Solution:
 install the raspberry library.
-Error:
+
+- Error:
 ```
- ./autogen.sh
+./autogen.sh
 configure.ac:1: error: Autoconf version 2.71 or higher is required
 ```
-solution:
-Edit the file configure.ac and in the fist line replace 2.71 with 2.69
+- Solution:
+Edit the file configure.ac and in the first line replace 2.71 with 2.69
 ```
 nano configure.ac
 ```
-error (same for any other library):
+
+- Error (same for any other library):
 ```sh
 checking for PTHREADSTUBS... no
 configure: error: pthread development library not found.
 ```
-solution:
+- Solution:
 ```sh
 apt install libpthread-stubs0-dev
 ```
-error:
+
+- Error:
 ```
 configure: error: libpulse development library not found.
 ```
-solution:
-This is due to the missing sound library (same for ALSA) if you want pulse audio plugin install the library (is on the section #libraries)
-if you don't what the audio plugins add this to the end of configure
+- Solution:
+This is due to the missing sound library (same for ALSA) if you want pulse audio plugin, install the library (is on the section #libraries)
+if you don't want any audio plugins add this to the end of configure:
 ```
 --disable-pulseaudio  --disable-alsaaudio
 ```
-For more details run `./configure --help`
+For more details, run `./configure --help`
 ```sh
 ./configure CXXFLAGS='-g0 -O3' --prefix=/usr --sysconfdir=/etc 
 ```
-if you get an error go back to step #1
+- Error: missing or incorrect tinyxml2 library:
+- Solution:
+Check the version of tinyxml, it should be 6 or more
+use this command to find it:
+```sh
+pkg-config --short-errors --modversion tinyxml2
+```
+
+If you get an error, go back to step #1 and check you don't missed anything, or contact me on FB or by email.
 
 **3**. Then compile with:
+
 ```sh
 make
 ```
@@ -200,6 +208,7 @@ ledspicerd -p default  # change default with any other profile.
 ```
 
 ## Uninstalling
+
 Then from the installation directory:
 ```sh
 sudo make uninstall
