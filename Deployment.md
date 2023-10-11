@@ -79,6 +79,15 @@ You will need to add here any LED controller hardware you want to include (you c
 - `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
 - `--enable-adalight` Enables the output plugin Adalight \[default=no]
 
+For more details, run `./configure --help`
+
+Run:
+```sh
+./configure CXXFLAGS='-g0 -O3' --prefix=/usr --sysconfdir=/etc 
+```
+_Don't forget to add the devices here._
+
+
 **Possible errors:**
 
 - Error:
@@ -138,10 +147,6 @@ This is due to the missing sound library (same for ALSA) if you want pulse audio
 if you don't want any audio plugins add this to the end of configure:
 ```
 --disable-pulseaudio  --disable-alsaaudio
-```
-For more details, run `./configure --help`
-```sh
-./configure CXXFLAGS='-g0 -O3' --prefix=/usr --sysconfdir=/etc 
 ```
 - Error: missing or incorrect tinyxml2 library:
 - Solution:
