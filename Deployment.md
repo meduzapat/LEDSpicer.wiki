@@ -1,10 +1,18 @@
-# Building LEDSpicer
+# Building and Installing LEDSpicer
 
-## Preparing
+## Install from the PPA (Ubuntu and derivatives only) or build from source code.
 
-### Upgrading
+### Install from PPA (Ubuntu and derivatives only)
+Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
 
-To upgrade LEDSpicer, follow the installation steps.
+## Upgrading from already compiled directory from source.
+To upgrade LEDSpicer from a .gz file, start over from [get the code](#get-the-code) step.
+To upgrade LEDSpicer from git, you only need to:
+- cd into the directly where you previously compiled LEDSpicer `cd ledspicer`
+- pull changes `git pull`
+- follow [Prepare tools](#prepare-tools)
+
+## Install from source
 
 ### Assumptions
 - Updated OS supporting C++11
@@ -13,16 +21,9 @@ To upgrade LEDSpicer, follow the installation steps.
     - `prefix=/usr`
     - Configs are located in `/etc`
 
-_These assumptions are for this example, please adjust the values for your system, you can use any place you find correct for your prefix and etc directories._
+_These assumptions are for this example, please adjust the values for your system, you can use any place you find convenient for your prefix and etc directories._
 
-# Install from the PPA (Ubuntu and derivatives only) or build from source code.
-
-### Install from PPA (Ubuntu and derivatives only)
-Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
-
-### Install from source
-
-#### Needed programs and libraries
+### Needed programs and libraries
 
 **Essential:**
 - `build-essential` (with a C++11 compiler)
@@ -60,13 +61,12 @@ sudo apt-get install pigpio
 ## Installing
 ### Get the code
 Two options
-1 git clone https://github.com/meduzapat/LEDSpicer.git
-you will need git
-```sh
-sudo apt install git -y
-```
-2 download the tar.gz file and decompress
-Is up to you, both ways will retrieve the same code.
+It is up to you, both ways will retrieve the same code.
+1.  _(recommended)_ git
+    1. You will need git
+    2. `sudo apt install git -y`
+    3. git clone https://github.com/meduzapat/LEDSpicer.git
+2. download the tar.gz file and decompress
 
 ### Prepare tools
 **1**. Run autogen to generate configure script.
@@ -137,7 +137,7 @@ configure: error: libpulse development library not found.
 ```
 solution:
 This is due to the missing sound library (same for ALSA) if you want pulse audio plugin install the library (is on the section #libraries)
-if you don't what the audio plugins  add this to the end of configure
+if you don't what the audio plugins add this to the end of configure
 ```
 --disable-pulseaudio  --disable-alsaaudio
 ```
