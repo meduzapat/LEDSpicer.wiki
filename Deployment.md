@@ -4,47 +4,6 @@
 
 ### Upgrading
 
-To upgrade LEDSpicer, follow the installation steps outlined below.
-
-### Assumptions
-- Ensure you have an updated version of the OS that supports C++11.
-- Confirm that your libraries are up to date.
-- Verify the following installation directories:
-    - `prefix=/usr`
-    - Configuration files are located in `/etc`
-
-If any of these assumptions are different for your system, make the necessary adjustments.
-
-For a convenient installation, you can use the PPA (Personal Package Archive), providing binary packages in DEB format for PC and ARM. Alternatively, you can build LEDSpicer from the source code.
-
-### Install from PPA (Ubuntu and derivatives only)
-Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
-
-### Install from source:
-
-### Needed programs and libraries
-#### Essential:
-- `build-essential` (includes a C++11 compiler)
-- `pkg-config`
-- `autoconf` (autotools)
-- `libtool` (name may vary for other distributions)
-- `aclocal`
-
-*Note: I observed that different distros may or may not install these programs by default. If not installed, refer to the error/solution section.*
-
-#### Libraries:
-- `libusb-1.0`
-- `tinyxml2 6.0`
-- `libpulse-dev` (for PulseAudio plugin)
-- `libpthread-stubs0-dev`
-- `libpigpio-dev`
-
-# Building LEDSpicer
-
-## Preparing
-
-### Upgrading
-
 To upgrade LEDSpicer, follow the installation steps.
 
 ### Assumptions
