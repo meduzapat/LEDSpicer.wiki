@@ -3,9 +3,9 @@
 ## Table of Contents
 
 - [Introduction](https://github.com/meduzapat/LEDSpicer/wiki#ledspicer---illuminate-your-arcade-experience)
-- [Joystick Odyssey](https://github.com/meduzapat/LEDSpicer/wiki#the-joystick-odyssey)
-  - [The Challenge](https://github.com/meduzapat/LEDSpicer/wiki#the-challenge)
-  - [The Solution](https://github.com/meduzapat/LEDSpicer/wiki#the-solution)
+- [Joystick Odyssey](https://github.com/meduzapat/LEDSpicer/wiki#%F0%9F%9A%80-the-joystick-odyssey)
+  - [The Challenge](https://github.com/meduzapat/LEDSpicer/wiki#%F0%9F%92%A1-the-challenge)
+  - [The Solution](https://github.com/meduzapat/LEDSpicer/wiki#%F0%9F%92%A1-the-solution)
 - [Arcade Linux Fusion](https://github.com/meduzapat/LEDSpicer/wiki#the-arcade-linux-fusion)
 - [Supported LED Devices](https://github.com/meduzapat/LEDSpicer/wiki#supported-led-devices)
 - [Supported Restrictors and Rotators](https://github.com/meduzapat/LEDSpicer/wiki#supported-restrictors-and-rotators)
