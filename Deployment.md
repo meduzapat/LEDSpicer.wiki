@@ -1,6 +1,6 @@
 # Building and Installing LEDSpicer
 
-## Install from the PPA (Ubuntu and derivatives only) or build from source code.
+## Install from the PPA or build from source code.
 
 ### Install from PPA (Ubuntu and derivatives only)
 Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
