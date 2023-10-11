@@ -70,15 +70,14 @@ cd LEDSpicer # (or whatever the name you used to get the source code)
 **2**. Then run configure, the prefix and systconf can be other directories.
 I just used the most common ones.
 You will need to add here any LED controller hardware you want to include (you can add multiple controllers):
-
-* `--enable-nanoled` Enables the output plugin nanoled \[default=no]
-* `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
-* `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
-* `--enable-ultimateio` Enables the output plugin ultimateio \[default=no]
-* `--enable-ledwiz32` Enables the output plugin ledwiz32 \[default=no]
-* `--enable-howler` Enables the output plugin WolfWare Tech Holder \[default=no]
-* `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
-* `--enable-adalight` Enables the output plugin Adalight \[default=no]
+- `--enable-nanoled` Enables the output plugin nanoled \[default=no]
+- `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
+- `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
+- `--enable-ultimateio` Enables the output plugin ultimateio \[default=no]
+- `--enable-ledwiz32` Enables the output plugin ledwiz32 \[default=no]
+- `--enable-howler` Enables the output plugin WolfWare Tech Holder \[default=no]
+- `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
+- `--enable-adalight` Enables the output plugin Adalight \[default=no]
 
 **Possible errors:**
 
@@ -220,7 +219,7 @@ If you really want to run ledspicerd at boot AS root you can use the service fil
 sudo cp /usr/share/doc/ledspicer/examples/ledspicerd.service /etc/systemd/system
 sudo systemctl enable ledspicerd.service
 ```
-After that ledspicerd will load on boot as root.
+After that, ledspicerd will load on boot as root.
 You can start/stop or restart it with:
 ```sh
 sudo service ledspicerd start
