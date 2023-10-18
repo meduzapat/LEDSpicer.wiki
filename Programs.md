@@ -26,6 +26,9 @@ This is useful for testing, but in regular operation, it's recommended to let th
 When the daemon is executed, it will run detached and independently, logging important information to the system's log (syslog).  
 ```bash
 ledspicerd -f
+```
+or
+```bash
 ledspicerd --foreground
 ```
 
@@ -35,6 +38,9 @@ To see the help list,  use this command line parameter:
 
 ```bash
 ledspicerd -h
+```
+or
+```bash
 ledspicerd --help
 ```
 
@@ -44,6 +50,9 @@ To use an alternative configuration file, use the -c option
 
 ```bash
 ledspicerd -c /path/to/conf/file
+```
+or
+```bash
 ledspicerd --config /path/to/conf/file
 ```
 
@@ -52,6 +61,9 @@ ledspicerd --config /path/to/conf/file
 The program can display the current configuration by doing a dump of everything on it:
 ```bash
 ledspicerd -d
+```
+or
+```bash
 ledspicerd --dump
 ```
 This will display the program's internal settings as they have been read from the configuration files.  
@@ -64,6 +76,9 @@ Connection diagrams, elements, groups, etc., will also be displayed, along with 
 This will display the current profile by doing a dump
 ```bash
 ledspicerd -p profile_name
+```
+or
+```bash
 ledspicerd --profile profile_name
 ```
 This will load the profile and verify that it is compatible with the configuration, and then display the settings on screen.
@@ -72,6 +87,9 @@ This will load the profile and verify that it is compatible with the configurati
 This interactive mode will read the user input and turn on LEDs on the board, really useful to map and test your physical setup
 ```bash
 ledspicerd -l
+```
+or
+```bash
 ledspicerd --leds
 ```
 
@@ -80,6 +98,9 @@ ledspicerd --leds
 This interactive mode will use the user's configuration and turn on elements on the layout, useful to test that the LEDs are assigned correctly.
 ```bash
 ledspicerd -e
+```
+or
+```bash
 ledspicerd --elements
 ```
 ----------------
@@ -96,6 +117,9 @@ Help lists all the available Emitter options. To see the help list, use this com
 
 ```bash
 emitter -h
+```
+or
+```bash
 emitter --help
 ```
 #### -c --config (change configurations)
@@ -104,6 +128,9 @@ To use an alternative configuration file, use the -c option
 
 ```bash
 emitter -c /path/to/conf/file
+```
+or
+```bash
 emitter --config /path/to/conf/file
 ```
 
@@ -128,30 +155,44 @@ For all flavors of MAME just use "arcade" as the emulator name.
 
 ```bash
 emitter LoadProfileByEmulator rom emulator
-ex: emitter LoadProfileByEmulator galaga arcade 
 ```
-When this command is run, in the following order LEDSpicer will attempt to: 
+When this command is run, LEDSpicer will attempt this steps in the following order: 
 
-1. Load a **Rom Profile**
-2. If the _emulator_ is "arcade", load a **Controller Profile**
-3. if the _emulator_ is "arcade", load a **Player Profile**
+1. Load **Rom Profile** inside _emulator_ directory.
+2. If step 1 fails, if the _emulator_ is "arcade", it will try to load a **Controller Profile**.
+3. If the _emulator_ is "arcade", load a **Player Profile**
 3. Load an **Emulator Default Profile** 
 4. Load the default profile
+
+ex: `emitter LoadProfileByEmulator galaga arcade` to load the profile for galaga.
 
 ##### Rom Profiles
 A ROM profile is the most specific profile type.  
 It must be named after the ROM and placed in a folder named after the emulator.  
-For instance: ledspicer/profiles/arcade/galaga.xml
+For instance: `ledspicer/profiles/arcade/galaga.xml` will have special parameters only for galaga.
+You can create symlinks to support several games with the same profile without the need to change multiple files if a change is needed, or just copy paste.
 
-##### Controller Profiles (for MAME ROMs only)
+##### Controller Profiles
+Controller Profiles are the original implementation or loadable profiles, now there is an alternative called crafted profiles, so if crafted profiles is on, forget about this.  
+This works out of the box for MAME or any MAME clone and LEDSpicer will attempt to load a profile based on the controlers a ROM uses, by quering *MAME*, reading the *gameData.xml* file, or the *controls.ini* file, if that files are available in your LEDSpicer data directory.  
 
-When this command is run, in the following order LEDSpicer will attempt to:
+Controller profiles should be named presicely using the following convention: **Tx_By** where:
+* _T_ is the controller name.  
+Controller names can be any one of the following:
+    * JOYSTICK
+    * PADDLE
+    * PEDAL
+    * DIAL
+    * MOUSE
+    * LIGHTGUN
+    * TRACKBALL
+* _x_ is the number of that Controller, ex 2.
+* _B_ is just the letter B, for "button"
+* _y_ is the number of buttons  
 
-1. Load a **Rom Profile**
-2. If the _emulator_ is "arcade", load a **Controller Profile**
-3. If the _emulator_ is "arcade", load a **Player Profile**
-4. Load an **Emulator Default Profile**
-5. Load the default profile
+example: to create a profile for games with only one player, that use a joystick and have 2 buttons:  JOYSTICK1_B2.xml
+example: to create a profile for games with two players, that use a trackball and have 3 buttons:  TRACKBALL2_B3.xml 
+Player Profiles need to be placed in the directory named after the emulator. For instance: ledspicer/profiles/arcade/JOYSTICK1_B2.xml
 
 ##### Rom Profiles
 A ROM profile is the most specific profile type.  
@@ -238,7 +279,7 @@ Note: this program doesn't need configuration and takes no parameters. Call it, 
 inputseeker
 ```
 Inputseeker will display the devices it detects attached to the system. Upon user interaction it will start displaying events; each row  will look something like this: 
-```sh
+```txt
 Listen Event: some_device_name-event code: 30 Type: KEY(On)
 Listen Event: some_device_name-event code: 30 Type: KEY(Off)
 ```
