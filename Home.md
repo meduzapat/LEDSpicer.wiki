@@ -88,7 +88,7 @@ Check the Devices section for more details and additional supported boards.
 
 ## Sections
 
-- [Installation Instructions from Source Code](Deployment)
+- [Installation Instructions from Source Code](Installing-LEDSpicer)
 - [Programs and Basics](Programs)
 - [Glossary](Glossary)
 - [LEDSpicer Daemon Configuration File](Configuration)
