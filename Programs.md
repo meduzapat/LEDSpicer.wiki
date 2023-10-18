@@ -123,7 +123,8 @@ emitter LoadProfile profile1 profile2 profileX
 ```
 #### LoadProfileByEmulator
 
-This command loads a profile based on information about the ROM and emulator. It takes 2 arguments, ROM name and emulator name. For all flavors of MAME just use "arcade" as the emulator name.
+This command loads a profile based on information about the ROM and emulator. It takes 2 arguments, ROM name and emulator name.  
+For all flavors of MAME just use "arcade" as the emulator name.
 
 ```bash
 emitter LoadProfileByEmulator rom emulator
@@ -138,10 +139,27 @@ When this command is run, in the following order LEDSpicer will attempt to:
 4. Load the default profile
 
 ##### Rom Profiles
-A ROM profile is the most specific profile type. It must be named after the ROM and placed in a folder named after the emulator. For instance: ledspicer/profiles/arcade/galaga.xml
+A ROM profile is the most specific profile type.  
+It must be named after the ROM and placed in a folder named after the emulator.  
+For instance: ledspicer/profiles/arcade/galaga.xml
 
 ##### Controller Profiles (for MAME ROMs only)
-When the emulator is MAME, LEDSpicer will attempt to load a profile based on the controls listed in MAME, or the controls.ini file (if found in your LEDSpicer directory.) Controller profiles should be named using the following convention: **Tx_By** 
+
+When this command is run, in the following order LEDSpicer will attempt to:
+
+1. Load a **Rom Profile**
+2. If the _emulator_ is "arcade", load a **Controller Profile**
+3. If the _emulator_ is "arcade", load a **Player Profile**
+4. Load an **Emulator Default Profile**
+5. Load the default profile
+
+##### Rom Profiles
+A ROM profile is the most specific profile type.  
+It must be named after the ROM and placed in a folder named after the emulator.  
+For instance: `ledspicer/profiles/arcade/galaga.xml`
+
+##### Controller Profiles (for MAME ROMs only)
+When the emulator is MAME, LEDSpicer will attempt to load a profile based on the controls listed in MAME or the controls.ini file (if found in your LEDSpicer directory). Controller profiles should be named using the following convention: **Tx_By**
 
 * _T_ is the controller name. Controller names can be any one of the following
     * JOYSTICK
