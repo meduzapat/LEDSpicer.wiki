@@ -213,7 +213,7 @@ emitter ClearAllGroups
 
 ----------------
 
-##Input Seeker
+## Input Seeker
 Input seeker simplifies the [_input plugin_](https://sourceforge.net/p/ledspicer/wiki/Mame/) setup. When the user interacts with any control or button, it will display the device name and the code needed to setup the [_input plugin_](https://sourceforge.net/p/ledspicer/wiki/Mame/).
 Note: this program doesn't need configuration and takes no parameters. Call it, and it will display input events for any available control or button. 
 ```sh
@@ -233,7 +233,7 @@ This program also detects other types of events including MOVE and others as wel
 
 ----------------
 
-##Rotator
+## Rotator
 
 This program  handles dynamic joystick & restrictor mode settings for:
 
@@ -294,7 +294,7 @@ Additional parameters are available and  vary from item to item. Please review t
 </restrictors>
 ```
 
-###Rotator Parameters
+### Rotator Parameters
 
 #### -h  --help (get help)
 To get help use this command line parameter:
@@ -322,7 +322,7 @@ rotator -r ways (the number of ways)
 rotator --reset ways (the number of ways)
 ```
 
-####Config parameters:
+#### Config parameters:
 **ultraStik360:**
 hasRestrictor true|false if you have the restrictor set this to true, other case is optional.
 handleMouse true|false if a game uses a mouse and this is true, the joystick will be set as a mouse.
@@ -346,136 +346,24 @@ rotator 1 1 4
 The first number is the player (1, 2, 3, etc.)
 The second number is the Joystick number (1, 2, etc.) every player can have multiple joysticks with restrictors
 The last value is the joystick mode (2-way, 4-way, 8-way, etc.). It uses the same values as MAME:
-<table>
-<tr>
-<th>Way
-<th>servoStik
-<th>ultraStik360
-<th>GPWiz49
-<th>GPWiz40RotoX
-<th>Comments
-</tr>
-<tr>
-<td>1
-<td>4
-<td>2
-<td>2
-<td>-
-<td>similar to lever or on-off switch
-</tr>
-<tr>
-<td>2
-<td>4
-<td>2
-<td>2
-<td>-
-<td>horizontal 2 ways
-</tr>
-<tr>
-<td>strange2
-<td>4
-<td>2
-<td>2
-<td>-
-<td>same as 2 ways
-</tr>
-<tr>
-<td>vertical2
-<td>4
-<td>vertical 2
-<td>vertical 2
-<td>-
-<td>vertical 2 ways
-</tr>
-<tr>
-<td>3 (half4)
-<td>4
-<td>4
-<td>4
-<td>-
-<td>A 4-way joystick with one direction restricted. Like tetris, only use down, left, right.
-</tr>
-<tr>
-<td>4
-<td>4
-<td>4
-<td>4
-<td>-
-<td>Classic 4-way joystick
-</tr>
-<tr>
-<td>4x
-<td>4
-<td>4x
-<td>4x
-<td>-
-<td>4-way joystick turned diagonally (Q-Bert)
-</tr>
-<tr>
-<td>5 (half8)
-<td>8
-<td>8
-<td>8
-<td>-
-<td>An 8-way joystick with one direction restricted. 
-</tr>
-<tr>
-<td>8
-<td>8
-<td>8
-<td>8
-<td>-
-<td>Classic 8-way joystick
-</tr>
-<tr>
-<td>16
-<td>8
-<td>analog
-<td>16
-<td>-
-<td>too many ways
-</tr>
-<tr>
-<td>49
-<td>8
-<td>analog
-<td>49
-<td>-
-<td>Similar to analog, used in Sinistar, Arch Rivals, etc
-</tr>
-<tr>
-<td>analog
-<td>8
-<td>analog
-<td>49
-<td>-
-<td>analog mode
-</tr>
-<tr>
-<td>mouse
-<td>8
-<td>mouse
-<td>49
-<td>-
-<td>only used if handle mouse is set on the config for ultrastik360
-</tr>
-<tr>
-<td>rotary8
-<td>-
-<td>-
-<td>-
-<td>rotary8
-<td>Rotary 8 ways (Front Line aim-n-fire) 
-</tr>
-<tr>
-<td>rotary12
-<td>-
-<td>-
-<td>-
-<td>rotary12
-<td>Rotary 12 ways (Ikari Warriors)
-</tr>
-</table>
+| Way    | servoStik | ultraStik360 | GPWiz49 | GPWiz40RotoX | Comments                            |
+|--------|-----------|--------------|---------|--------------|-------------------------------------|
+| 1      | 4         | 2            | 2       | -            | Similar to lever or on-off switch   |
+| 2      | 4         | 2            | 2       | -            | Horizontal 2 ways                   |
+| strange2 | 4       | 2            | 2       | -            | Same as 2 ways                      |
+| vertical2 | 4      | vertical 2    | vertical 2 | -        | Vertical 2 ways                     |
+| 3 (half4) | 4      | 4            | 4       | -            | A 4-way joystick with one direction restricted. Like Tetris, only use down, left, right. |
+| 4      | 4         | 4            | 4       | -            | Classic 4-way joystick              |
+| 4x     | 4         | 4x           | 4x      | -            | 4-way joystick turned diagonally (Q-Bert) |
+| 5 (half8) | 8      | 8            | 8       | -            | An 8-way joystick with one direction restricted. |
+| 8      | 8         | 8            | 8       | -            | Classic 8-way joystick              |
+| 16     | 8         | analog       | 16      | -            | Too many ways                       |
+| 49     | 8         | analog       | 49      | -            | Similar to analog, used in Sinistar, Arch Rivals, etc. |
+| analog | 8         | analog       | 49      | -            | Analog mode                         |
+| mouse  | 8         | mouse        | 49      | -            | Only used if handle mouse is set on the config for ultrastik360 |
+| rotary8 | -        | -            | -       | rotary8      | Rotary 8 ways (Front Line aim-n-fire) |
+| rotary12 | -       | -            | -       | rotary12     | Rotary 12 ways (Ikari Warriors)    |
+
 If you want to change player 1 and 2 just add them together:
 ```sh
 rotator 1 1 4 2 1 4
@@ -484,7 +372,7 @@ You can add as many as needed as soon as they are available on the config will b
 
 ----------------
 
-##processLookup
+## processLookup
 Process lookup is a daemon that seeks for processes, when they start, it will read the command line to extract the ROM information and calls *emitter* with that information to load the profiles.
 Run this command to see the help.
 ```sh
