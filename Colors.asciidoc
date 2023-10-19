@@ -1,0 +1,114 @@
+= Colors
+
+== The File
+
+The colors file is a configuration file used to define the different colors that the program will use to colorize the elements on the layout.
+
+Why a color file and not just using some color like, "red", #F03244 or rgb(11,22,33)? because every system with have a different intensity for every color, what is color for my system, maybe looks pink on other system, so now if we say Red, we now is the color red and we will modify the file so it looks like red on our system.
+
+One important thing about the color file is that any animation using its color names will be compatible only with that color file.
+
+Therefore, if you create your custom file, any animation created will be compatible only with that color file.
+
+The color files are located inside /usr/shared/ledspicer/.
+
+== Special Colors (Pseudo colors)
+
+LEDSpicer uses some color names to denote special colors or functionality. The list of pseudo colors is:
+
+1. `On`: This color indicates that the element will be on.
+2. `Off`: This color indicates that the element will be off.
+3. `Random`: This color means that the element color will be decided randomly based on the other colors in the list of random picks inside the ledspicer.conf.
+
+== Root
+
+The root node, like every other configuration file, is `<LEDSpicer></LEDSpicer>` with the following mandatory parameters: version, type, and format.
+
+=== Parameters
+* `version`: Leave it always as 1.0.
+* `type`: Colors.
+* `format`: Leave it as hex. (I do not support other formats right now.)
+
+=== Code
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Colors"
+	format="hex"
+>
+----
+
+Inside the root, you will find `<color />`.
+
+== Color
+
+The color node has only two attributes: `name` and `color`.
+
+=== Parameters
+* `name`: A unique name identification representing the color name.
+* `color`: Every color must be represented in a six-digit hexadecimal notation (like in HTML, but without the # in the front).
+
+=== Code
+
+[source,xml]
+----
+<color name="White" color="FFFFFF" />
+----
+
+== Example
+
+That is all for the color configuration file. Altogether, it will look like this (a sample from basicColors.xml file):
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Colors"
+	format="hex"
+>
+	<color name="White" color="FFFFFF" />
+	<color name="LightGray" color="D3D3D3" />
+	<color name="Gray" color="808080" />
+	<color name="DimGray" color="696969" />
+	<color name="AlmostBlack" color="050505" />
+	<color name="Black" color="000000" />
+
+	<color name="Red" color="FF0000" />
+	<color name="LightRed" color="F08080" />
+	<color name="DarkRed" color="8B0000" />
+	<color name="VeryDarkRed" color="0B0000" />
+
+	<color name="Green" color="00FF00" />
+	<color name="LightGreen" color="90EE90" />
+	<color name="DarkGreen" color="006400" />
+	<color name="VeryDarkGreen" color="000600" />
+
+	<color name="Blue" color="0000FF" />
+	<color name="LightBlue" color="ADD8E6" />
+	<color name="DarkBlue" color="00008B" />
+	<color name="VeryDarkBlue" color="00000B" />
+
+	<color name="Yellow" color="FFFF00" />
+	<color name="LightYellow" color="FFFFE0" />
+	<color name="Olive" color="808000" />
+	<color name="Gold" color="FFD700" />
+	<color name="VeryDarkYellow" color="0b0600" />
+
+	<color name="Magenta" color="FF00FF" />
+	<color name="Violet" color="EE82EE" />
+	<color name="DarkMagenta" color="8B008B" />
+	<color name="Pink" color="FFC0CB" />
+	<color name="HotPink" color="FF69B4" />
+	<color name="VeryDarkMagenta" color="0B000B" />
+
+	<color name="Cyan" color="00FFFF" />
+	<color name="LightCyan" color="E0FFFF" />
+	<color name="DarkCyan" color="008B8B" />
+	<color name="VeryDarkCyan" color="000B0B" />
+
+</LEDSpicer>
+----
