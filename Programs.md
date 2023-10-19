@@ -280,32 +280,35 @@ This program also detects other types of events including MOVE and others as wel
 
 This program  handles dynamic joystick & restrictor mode settings for:
 
-* Ultimarc UltraStik 360
-* Ultimarc Servostik
-* GroovyGameGear GP-Wiz40 with rotary support
-* GroovyGameGear GP-Wiz49 with 49-way support
+- USB Ultimarc UltraStik 360.
+- USB Ultimarc ServoStik.
+- USB GroovyGameGear GP-Wiz40 with rotary support.
+- USB GroovyGameGear GP-Wiz49 with 49-way support.
+- SERIAL GRS TOS Restrictor.
 
-### Features: 
-* Sets joystick encoder modes
-* Loads joystick profiles into UltraStik 360
-* Can handle an unlimted number of devices per call
+## Features:
+- Sets joystick encoder modes.
+- Loads joystick profiles into UltraStik 360.
+- Handles an unlimited number of devices per call.
 
 ### Usage: 
 
-- [ ]  Add a restrictors section to your ledspicerd.conf configuration file (/etc/ledspicerd.conf)
+1. Add a "restrictors" section to your ledspicerd.conf configuration file located at /etc/ledspicerd.conf (or whatever you have it):
 ```xml
 <restrictors>
 </restrictors>
 ```
-- [ ] Within the restrictor section, add a node for each joystick
+2. Within the restrictor section, add a node for each joystick.
 
 There are a few parameters required for each node, so that Rotator can make changes to the correct joystick for the correct player. 
 
-***name: *** Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX
-*** boardId:***  When  only using one of a specific joystick/encoder, use "1". If you ordered more than one to be used together on the same control panel and had to specify a boardId (usually between 1-4) when ordering, use that number here.
-***joystick:***  When using 1 joystick for a specific player, just use "1". When using more than 1 joystick for a  player, set a unique number for each of that player's joysticks. This number is not unique across ALL players, but must be unique for every joystick that a specific player will use. 
+***name***: Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX
+***boardId***:  For USB restrictors, unnecessary if you only have one restrictor with ID 1.  
+    Specify a boardId if you ordered multiple of the same type to be used together on the same control panel (usually between 1-4 provided by the manufacturer).
+***port***: For SERIAL restrictors, unnecessary if you only have one GRS TOS Restrictor, the PORT will be detected automatically; In other cases, check the system to find the correct port number, if ignored, it will attempt to use /dev/ttyUSB0.
 
-Additional parameters are available and  vary from item to item. Please review the additional parameters and requirements  documented in the following examples.
+Additional parameters are available and vary depending on the hardware.  
+Please refer to the (restrictors and ratators section)[Restrictors And Rotators] or documented examples for details on these parameters and their specific requirements.
 
 #### Example Configurations 
 ```xml
@@ -336,13 +339,15 @@ Additional parameters are available and  vary from item to item. Please review t
 	</restrictor>
 </restrictors>
 ```
-
 ### Rotator Parameters
 
 #### -h  --help (get help)
 To get help use this command line parameter:
 ```bash
 rotator -h
+```
+or
+```bash
 rotator --help
 ```
 #### -c --config (change configurations)
@@ -351,44 +356,43 @@ To use an alternative configuration file, use the -c option
 
 ```bash
 rotator -c /path/to/conf/file
+```
+or
+```bash
 rotator --config /path/to/conf/file
 ```
 #### -v --version (get version number)
 ```bash
 rotator -v
+```
+or
+```bash
 rotator --version
 ```
 #### -r --reset (reset restrictors)
 The --reset option will reset all the restrictors on the config to the desired ways.
 ```bash
 rotator -r ways (the number of ways)
+```
+or
+```bash
 rotator --reset ways (the number of ways)
 ```
 
-#### Config parameters:
-**ultraStik360:**
-hasRestrictor true|false if you have the restrictor set this to true, other case is optional.
-handleMouse true|false if a game uses a mouse and this is true, the joystick will be set as a mouse.
+### Usage example
 
-**servoStik:**
-none
-
-**GPWiz49:**
-williams true|false handle the Williams Sinistar hardware.
-
-**GPWiz40RotoX:**
-This controller can handle two players,
-speedOn a number from 1 to 255 for the length of time the button is depressed and released before sending a signal again.
-speedOff a number from 1 to 255 for the length of time the button is depressed and released before sending a signal again.
-
-### Examples and Modes
 To change player 1 joystick 1 into 4 ways:
 ```sh
 rotator 1 1 4
 ```
+
 The first number is the player (1, 2, 3, etc.)
 The second number is the Joystick number (1, 2, etc.) every player can have multiple joysticks with restrictors
-The last value is the joystick mode (2-way, 4-way, 8-way, etc.). It uses the same values as MAME:
+
+The last value is the joystick mode (2-way, 4-way, 8-way, etc.). It uses the same values as MAME, use this table.
+
+### Modes Table
+
 | Way       | ServoStik | UltraStik360 | GPWiz49 | GPWiz40RotoX | TOS428 | Comments                            |
 |-----------|-----------|--------------|---------|--------------|--------|-------------------------------------|
 | 1         | 4         | 2            | 2       | -            | 4      | Similar to lever or on-off switch   |
@@ -413,29 +417,34 @@ rotator 1 1 4 2 1 4
 ```
 You can add as many as needed as soon as they are available on the config will be used.
 
+to change all joysticks to an specifict way use `-r`
+
 ----------------
 
 ## processLookup
 Process lookup is a daemon that seeks for processes, when they start, it will read the command line to extract the ROM information and calls *emitter* with that information to load the profiles.
 Run this command to see the help.
+
 ```sh
 processLookup -h
 ```
-> If you are using MiSTer you need to compile this program for mister, and only add  <processLookup runEvery="500" /> and the program will just work.
+
+> If you are using MiSTer you need to compile this program for mister, and only add `processLookup runEvery="500"` and the program will just work.
 > If you are using retroarch (TODO)
 
-To activate this program you need to add  into the config (ledspicer.conf), the section <processLookup> and add some mappings and run the daemon (you can run it at startpup along with ledspicerd).
+To activate this program you need to add into the config (ledspicer.conf), the section <processLookup> and add some mappings and run the daemon (you can run it at startpup along with ledspicerd).
 
-The only optional parameter is  runEvery, in here you set the ms the program wait between checks. if not set the default is 1000 (1 second)
+The only optional parameter is `runEvery`, in here you set the ms the program wait between checks. if not set the default is 1000 (1 second)
 Every map will have a process name (the binary) and two optional parameters position (default to 1) and system (default to arcade)
 position is the location where the rom will be find in the command line, lets asume you UI will run mame like this:
+
 ```
 mame -parameter1 -parameter2 ronname
                      1                          2                            3
 ```
 in this case position will be 3
 
-system is the system type, for any arcade type this parameter is not needed, but if you run something like snes emulator you need to set it acordely to your snes profile name.
+*system* is the system type, for any arcade type this parameter is not needed, but if you run something like snes emulator you need to set it acordely to your snes profile name.
 
 Example:
 ```xml
