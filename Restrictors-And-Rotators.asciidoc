@@ -1,0 +1,144 @@
+= Restrictors And Rotators Hardware Section
+
+== UltraStik 360
+
+UltraStik 360 is a versatile USB joystick device with dynamic joystick and restrictor mode settings.
+=== Specifications
+  * Dynamic 2, 4, 8, or more ways.
+  * Analog
+  * Mouse
+  * Can change the profiles.
+
+=== Options
+- *Name*: UltraStik360
+- *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
+- Specific options:
+    * *hasRestrictor*: This joystick can also use a mechanical restrictor.
+    * *handleMouse*: If you want ledspicer to change the joystick into a mouse if the game uses a mouse.
+
+=== Settings Examples
+
+[source,xml]
+----
+<!-- One single device with ID 1, connected to the player 1's joystick -->
+<restrictor name="UltraStik360">
+    <map player="1" joystick="1" />
+</restrictor>
+----
+[source,xml]
+----
+<!-- Two device with ID 1 and 2, connected to the player 1 and 2 joysticks, and some extra options-->
+<restrictor name="UltraStik360" boardId="1">
+    <map player="1" joystick="1" />
+</restrictor>
+<restrictor name="UltraStik360" boardId="2" hasRestrictor="true" handleMouse="true">
+    <map player="2" joystick="1" />
+</restrictor>
+----
+
+== ServoStik
+
+ServoStik is a USB joystick device designed for dynamic joystick and restrictor mode settings.
+=== Specifications
+  * 4 Ways
+  * 8 Ways
+
+=== Options
+- *Name*: ServoStik
+- *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
+- Specific options: None
+
+=== Settings Examples
+
+[source,xml]
+----
+<!-- One single device with ID 1, connected to the player 1's joystick -->
+<restrictor name="ServoStik">
+    <map player="1" joystick="1" />
+</restrictor>
+----
+[source,xml]
+----
+<!-- Two device with ID 1 and 2, connected to the player 1 and 2 joysticks -->
+<restrictor name="ServoStik" boardId="1">
+    <map player="1" joystick="1" />
+</restrictor>
+<restrictor name="ServoStik" boardId="2">
+    <map player="2" joystick="1" />
+</restrictor>
+----
+
+== GroovyGameGear GP-Wiz49
+
+GroovyGameGear GP-Wiz49 is a USB joystick device with 49-way support.
+=== Specifications
+  * 49-way support
+
+=== Options
+- *Name*: GPWiz49
+- *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
+- *williams handles*: Handles Williams Sinistar mode.
+
+=== Settings Examples
+
+[source,xml]
+----
+<!-- One single device with ID 1, connected to the player 1's joystick -->
+<restrictor name="GPWiz49">
+    <map player="1" joystick="1" />
+</restrictor>
+----
+[source,xml]
+----
+<!-- One single device with ID 1, connected to the player 2's joystick and enabling Williams mode -->
+<restrictor name="GPWiz49" boardId="1" williams="true">
+    <map player="2" joystick="1" />
+</restrictor>
+----
+
+== GroovyGameGear GP-Wiz40RotoX
+
+GroovyGameGear GP-Wiz40RotoX is a USB joystick device with rotary support.
+=== Specifications
+  * Rotary support
+
+=== Options
+- *Name*: GPWiz40RotoX
+- *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
+
+=== Settings Examples
+
+[source,xml]
+----
+<!-- One single device with ID 1, connected to the player 1's joystick -->
+<restrictor name="GPWiz40RotoX" boardId="1">
+    <map player="1" joystick="1" id="1"/>
+    <map player="2" joystick="1" id="2"/>
+</restrictor>
+----
+
+
+== GRS TOS Restrictor
+
+GRS TOS Restrictor is a SERIAL joystick device supporting 4 and 8 ways per encoder.
+=== Specifications
+  * 4 and 8 ways per encoder
+
+=== Options
+- *Name*: TOS428
+- *Port*: Not necessary if there is only one GRS TOS Restrictor. The PORT will be detected automatically. If you have more than one, check the system to find the correct port number.
+
+=== Settings Examples
+
+[source,xml]
+----
+<!-- One single device without specifying port (auto detect mode) with 4 devices -->
+<restrictor name="TOS428">
+    <map player="1" joystick="1" id="1"/>
+    <map player="2" joystick="1" id="2"/>
+    <map player="3" joystick="1" id="1"/>
+    <map player="4" joystick="1" id="1"/>
+</restrictor>
+----
+
+UltraStik 360, ServoStik, GP-Wiz49, GP-Wiz40RotoX, and GRS TOS Restrictor are the supported hardware with specific configurations. If there's anything else or any further adjustments needed, feel free to let me know.
