@@ -13,8 +13,8 @@ UltraStik 360 is a versatile USB joystick device with dynamic joystick and restr
 - *Name*: UltraStik360
 - *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
 - Specific options:
-    * *hasRestrictor*: This joystick can also use a mechanical restrictor.
-    * *handleMouse*: If you want ledspicer to change the joystick into a mouse if the game uses a mouse.
+    * *hasRestrictor*: true|false If you have the restrictor set this to true, other case is optional.
+    * *handleMouse*: true|false If a game uses a mouse and this is true, the joystick will be set as a mouse.
 
 === Settings Examples
 
