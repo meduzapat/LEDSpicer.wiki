@@ -389,23 +389,23 @@ rotator 1 1 4
 The first number is the player (1, 2, 3, etc.)
 The second number is the Joystick number (1, 2, etc.) every player can have multiple joysticks with restrictors
 The last value is the joystick mode (2-way, 4-way, 8-way, etc.). It uses the same values as MAME:
-| Way    | servoStik | ultraStik360 | GPWiz49 | GPWiz40RotoX | Comments                            |
-|--------|-----------|--------------|---------|--------------|-------------------------------------|
-| 1      | 4         | 2            | 2       | -            | Similar to lever or on-off switch   |
-| 2      | 4         | 2            | 2       | -            | Horizontal 2 ways                   |
-| strange2 | 4       | 2            | 2       | -            | Same as 2 ways                      |
-| vertical2 | 4      | vertical 2    | vertical 2 | -        | Vertical 2 ways                     |
-| 3 (half4) | 4      | 4            | 4       | -            | A 4-way joystick with one direction restricted. Like Tetris, only use down, left, right. |
-| 4      | 4         | 4            | 4       | -            | Classic 4-way joystick              |
-| 4x     | 4         | 4x           | 4x      | -            | 4-way joystick turned diagonally (Q-Bert) |
-| 5 (half8) | 8      | 8            | 8       | -            | An 8-way joystick with one direction restricted. |
-| 8      | 8         | 8            | 8       | -            | Classic 8-way joystick              |
-| 16     | 8         | analog       | 16      | -            | Too many ways                       |
-| 49     | 8         | analog       | 49      | -            | Similar to analog, used in Sinistar, Arch Rivals, etc. |
-| analog | 8         | analog       | 49      | -            | Analog mode                         |
-| mouse  | 8         | mouse        | 49      | -            | Only used if handle mouse is set on the config for ultrastik360 |
-| rotary8 | -        | -            | -       | rotary8      | Rotary 8 ways (Front Line aim-n-fire) |
-| rotary12 | -       | -            | -       | rotary12     | Rotary 12 ways (Ikari Warriors)    |
+| Way       | ServoStik | UltraStik360 | GPWiz49 | GPWiz40RotoX | TOS428 | Comments                            |
+|-----------|-----------|--------------|---------|--------------|--------|-------------------------------------|
+| 1         | 4         | 2            | 2       | -            | 4      | Similar to lever or on-off switch   |
+| 2         | 4         | 2            | 2       | -            | 4      | Horizontal 2 ways                   |
+| strange2  | 4         | 2            | 2       | -            | 4      | Same as 2 ways                      |
+| vertical2 | 4         | Vertical 2    | Vertical 2 | -        | 4      | Vertical 2 ways                     |
+| 3 (half4) | 4         | 4            | 4       | -            | 4      | A 4-way joystick with one direction restricted. Like Tetris, only use down, left, right. |
+| 4         | 4         | 4            | 4       | -            | 4      | Classic 4-way joystick              |
+| 4x        | 4         | 4x           | 4x      | -            | 4      | 4-way joystick turned diagonally (Q-Bert) |
+| 5 (half8) | 8         | 8            | 8       | -            | 8      | An 8-way joystick with one direction restricted. |
+| 8         | 8         | 8            | 8       | -            | 8      | Classic 8-way joystick              |
+| 16        | 8         | Analog       | 16      | -            | 8      | Too many ways                       |
+| 49        | 8         | Analog       | 49      | -            | 8      | Similar to analog, used in Sinistar, Arch Rivals, etc. |
+| Analog    | 8         | Analog       | 49      | -            | 8      | Analog mode                         |
+| Mouse     | 8         | Mouse        | 49      | -            | 8      | Only used if handle mouse is set on the config for UltraStik360 |
+| Rotary8   | -         | -            | -       | Rotary8      | -      | Rotary 8 ways (Front Line aim-n-fire) |
+| Rotary12  | -         | -            | -       | Rotary12     | -      | Rotary 12 ways (Ikari Warriors)    |
 
 If you want to change player 1 and 2 just add them together:
 ```sh
