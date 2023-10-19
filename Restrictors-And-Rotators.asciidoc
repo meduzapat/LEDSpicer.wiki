@@ -149,8 +149,8 @@ GRS TOS Restrictor is a SERIAL joystick device supporting 4 and 8 ways per encod
 <restrictor name="TOS428">
     <map player="1" joystick="1" id="1"/>
     <map player="2" joystick="1" id="2"/>
-    <map player="3" joystick="1" id="1"/>
-    <map player="4" joystick="1" id="1"/>
+    <map player="3" joystick="1" id="3"/>
+    <map player="4" joystick="1" id="4"/>
 </restrictor>
 ----
 
