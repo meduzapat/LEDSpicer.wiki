@@ -100,11 +100,14 @@ GroovyGameGear GP-Wiz49 is a USB joystick device with 49-way support.
 
 GroovyGameGear GP-Wiz40RotoX is a USB joystick device with rotary support.
 === Specifications
-  * Rotary support
+  * Rotary support (8 or 12)
+  * This controller can handle two players
 
 === Options
 - *Name*: GPWiz40RotoX
 - *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
+- *speedOn* a number from 1 to 255 for the length of time the button is depressed and released before sending a signal again.
+- *speedOff* a number from 1 to 255 for the length of time the button is depressed and released before sending a signal again.
 
 === Settings Examples
 
@@ -123,6 +126,7 @@ GroovyGameGear GP-Wiz40RotoX is a USB joystick device with rotary support.
 GRS TOS Restrictor is a SERIAL joystick device supporting 4 and 8 ways per encoder.
 === Specifications
   * 4 and 8 ways per encoder
+  * This controller can handle four players (additional hardware is needed for each)
 
 === Options
 - *Name*: TOS428
