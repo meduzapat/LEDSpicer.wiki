@@ -3,6 +3,7 @@
 == UltraStik 360
 
 UltraStik 360 is a versatile USB joystick device with dynamic joystick and restrictor mode settings.
+
 === Specifications
   * Dynamic 2, 4, 8, or more ways.
   * Analog
@@ -10,6 +11,7 @@ UltraStik 360 is a versatile USB joystick device with dynamic joystick and restr
   * Can change the profiles.
 
 === Options
+
 - *Name*: UltraStik360
 - *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
 - Specific options:
@@ -38,12 +40,14 @@ UltraStik 360 is a versatile USB joystick device with dynamic joystick and restr
 
 == ServoStik
 
-ServoStik is a USB joystick device designed for dynamic joystick and restrictor mode settings.
+ServoStik is a USB joystick attachment designed for 4 8 ways.
+
 === Specifications
   * 4 Ways
   * 8 Ways
 
 === Options
+
 - *Name*: ServoStik
 - *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
 - Specific options: None
