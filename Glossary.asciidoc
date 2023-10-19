@@ -1,0 +1,61 @@
+== Glossary
+
+=== Device
+
+Every LED controller board is considered a device and is configured in the configuration file. Multiple boards of the same type can be controlled using a `boardId` or a Serial port number to differentiate them. Different models support varying numbers of boards working together.
+
+=== Restrictors
+
+Restrictors are devices that control the movement range of joysticks, such as ServoStik, UltraStik360, GPWiz49, and GPWiz40RotoX. They are configured in the `restrictors` section of the configuration file.
+
+=== Rotators
+
+Allows the joysticks to be rotated in its stick axis.
+
+=== boardId
+
+Every USB hardware has a unique board ID to distinguish it from others.
+
+=== Serial Port
+
+For hardware that uses a serial port connection, the Serial Port is the location where the hardware is physically attached.
+
+=== PIN(s)
+
+A PIN refers to a connector on hardware, used to control an LED. Essentially, a hardware board controls an LED through a pin.
+
+=== LED(s)
+
+A light-emitting diode (LED). Essentially, every output pin on the board controls an LED. When grouped with red, green, and blue colors, you get an RGB LED.
+
+=== Element
+
+Elements are groups of one or three LEDs (pins), representing physical components in the system, such as an illuminated button, joystick, trackball, etc. Using a unique name helps map the entire system, and no two elements can share the same name.
+
+=== Group
+
+One or more elements, from the same or different boards, can be arranged into groups. Groups are used by animations to affect different areas of the system. They have a unique name to easily identify sections.  
+Different groups can contain the same elements, but a group cannot have a duplicated element.  
+Two groups with the same name will result in an error.
+
+=== Layout
+
+The section in the configuration that holds all the groups.
+
+=== Animation
+
+An animation is a set of actors that animate the desired areas of the system.
+
+=== Input
+
+An input is a plugin that accepts some kind of input from outside the program, like the keyboard, another program, or the network, etc.
+Using a mapped trigger, you can interact with elements and groups.
+
+=== Actor
+
+An actor is a plugin that affects the light of a group, affecting the elements inside it.  
+Every actor can have different parameters, and there are several types of actors that generate different effects.
+
+=== Profile
+
+A profile is a group of animations and settings that bring the entire system to life. At least one profile needs to exist—the default.
