@@ -39,7 +39,7 @@ Embark on this luminous journey with LEDSpicer, where LEDs transcend mere illumi
 - [**Ultimarc PacLed64**](http://www.ultimarc.com/pacled64.html) (64 LEDs).
 - [**Ultimarc NanoLed**](http://www.ultimarc.com/nanoled.html) (60 LEDs - Experimental).
 - [**Ultimarc PAC Drive**](http://www.ultimarc.com/pacdrive.html) (16 LEDs). 
-- [**GGG Led-Wiz**](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239) (32 LEDs).
+- [**GroovyGameGear Led-Wiz 32**](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239) (32 LEDs).
 - [**WolfWare Tech Howler**](http://www.wolfwareeng.com) (96 LEDs - Discontinued) *discontinued link broken*.<br>
 Check the Devices section for more details and additional supported boards.
 
