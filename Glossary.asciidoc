@@ -27,6 +27,7 @@ A light-emitting diode (LED). Essentially, every output pin on the board control
 == Element
 Elements are groups of one or three LEDs (pins), representing physical components in the system, such as an illuminated button, joystick, or trackball. Using a unique name helps map the entire system, and no two elements can share the same name.
 There are three types of elements:
+
 * Single Color
 * RGB
 * Timed (for solenoids or any other power-sensitive hardware)
