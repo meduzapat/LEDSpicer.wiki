@@ -263,14 +263,17 @@ Note: this program doesn't need configuration and takes no parameters. Call it, 
 inputseeker
 ```
 Inputseeker will display the devices it detects attached to the system. Upon user interaction it will start displaying events; each row  will look something like this: 
+
 ```txt
 Listen Event: some_device_name-event code: 30 Type: KEY(On)
 Listen Event: some_device_name-event code: 30 Type: KEY(Off)
 ```
+
 Where:
+
 - **some_device_name-event** is the device name
 - **code: 30** is the key code (key 'a' in this case)
--** Type: KEY(On)** is extra info, it means that you pressed a key/button, and when it says Off means you released that key/button.  Normally, key on/off events are shown in pairs
+- ** Type: KEY(On)** is extra info, it means that you pressed a key/button, and when it says Off means you released that key/button.  Normally, key on/off events are shown in pairs
 
 This program also detects other types of events including MOVE and others as well as relative and absolute events like mouse, analog joysticks and more.
 
@@ -417,7 +420,7 @@ rotator 1 1 4 2 1 4
 ```
 You can add as many as needed as soon as they are available on the config will be used.
 
-to change all joysticks to an specifict way use `-r`
+To change all joysticks to a specifict way, use `-r`
 
 ----------------
 
@@ -432,7 +435,7 @@ processLookup -h
 > If you are using MiSTer you need to compile this program for mister, and only add `processLookup runEvery="500"` and the program will just work.
 > If you are using retroarch (TODO)
 
-To activate this program you need to add into the config (ledspicer.conf), the section <processLookup> and add some mappings and run the daemon (you can run it at startpup along with ledspicerd).
+To activate this program, you need to add the `<processLookup>` section into the configuration file (`ledspicer.conf`), add some mappings, and run the daemon (you can run it at startup along with ledspicerd).
 
 The only optional parameter is `runEvery`, in here you set the ms the program wait between checks. if not set the default is 1000 (1 second)
 Every map will have a process name (the binary) and two optional parameters position (default to 1) and system (default to arcade)
@@ -440,7 +443,7 @@ position is the location where the rom will be find in the command line, lets as
 
 ```
 mame -parameter1 -parameter2 ronname
-                     1                          2                            3
+          1           2        3
 ```
 in this case position will be 3
 
