@@ -14,7 +14,7 @@ Allows the joysticks to be rotated in its stick axis.
 
 === boardId
 
-Every USB hardware has a unique board ID to distinguish it from others.
+Most USB hardware has a unique board ID to distinguish it from others.
 
 === Serial Port
 
