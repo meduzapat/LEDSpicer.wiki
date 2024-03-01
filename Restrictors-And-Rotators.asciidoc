@@ -1,5 +1,19 @@
 = Restrictors And Rotators Hardware Section
 
+To add restrictors or rotators add a `<restrictors>` node in the configuration file:
+
+
+[source,xml]
+----
+<restrictors>
+	<restrictor name="xxxxxx">
+		<map player="1" joystick="1" id="1"/>
+		<map player="2" joystick="1" id="2"/>
+		....
+	</restrictor>
+</restrictors>
+----
+
 == UltraStik 360
 
 UltraStik 360 is a versatile USB joystick device with dynamic joystick and restrictor mode settings.
@@ -41,6 +55,7 @@ UltraStik 360 is a versatile USB joystick device with dynamic joystick and restr
 == ServoStik
 
 ServoStik is a USB joystick attachment designed for 4 8 ways.
+It supports two restrictors, but both will move to the same *ways* configuration, most games are ok with this.
 
 === Specifications
   * 4 Ways
@@ -63,12 +78,22 @@ ServoStik is a USB joystick attachment designed for 4 8 ways.
 ----
 [source,xml]
 ----
-<!-- Two device with ID 1 and 2, connected to the player 1 and 2 joysticks -->
+<!-- One single device with ID 1, connected to two restrictors for player 1 and player 2 joysticks -->
+<restrictor name="ServoStik">
+    <map player="1" joystick="1" id="1"/>
+    <map player="2" joystick="1" id="2"/>
+</restrictor>
+----
+[source,xml]
+----
+<!-- Two device with ID 1 and 2, connected to the player 1, 2, 3 and 4 joysticks -->
 <restrictor name="ServoStik" boardId="1">
-    <map player="1" joystick="1" />
+    <map player="1" joystick="1" id="1"/>
+    <map player="2" joystick="1" id="2"/>
 </restrictor>
 <restrictor name="ServoStik" boardId="2">
-    <map player="2" joystick="1" />
+    <map player="3" joystick="1" id="1"/>
+    <map player="4" joystick="1" id="2"/>
 </restrictor>
 ----
 
