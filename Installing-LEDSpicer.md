@@ -37,8 +37,9 @@ _These assumptions are for this example, please adjust the values for your syste
 **Libraries:**
 - `libusb-1.0`
 - `tinyxml2 6.0`
-- `libpulse-dev` (for PulseAudio plugin)
 - `libpthread-stubs0-dev`
+- `libpulse-dev` (for PulseAudio plugin)
+- `libasound2-dev` (for AlsaAudio plugin)
 - `libpigpio-dev` (for RaspberryPi plugin)
 
 Debian/Ubuntu-based systems can install them using:
