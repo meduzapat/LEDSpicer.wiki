@@ -5,6 +5,18 @@
 ### Install from PPA (Ubuntu and derivatives only)
 Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
 
+## Install from generated packages in GitHub.
+You will find pre-compiled packages at the bottom of the lasted release [here](https://github.com/meduzapat/LEDSpicer/releases/latest) 
+Just download:
+* **(Mandatory)** The main program ledspicer_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have an ADAlight based hardware ledspicer-adalight_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have a Howler Controller ledspicer-howler_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have a LedWiz Controller ledspicer-ledwiz32_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have a NanoLed Controller ledspicer-nanoled_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have a PacDrive Controller ledspicer-pacdrive_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have a PacLed64 Controller ledspicer-pacled64_X.Y.Z-S_amd64.deb
+* _(optional)_ Only if you have an Ultimate IO Controller ledspicer-ultimaio_X.Y.Z-S_amd64.deb
+
 ## Upgrading from already compiled directory from source.
 To upgrade LEDSpicer from a .gz file, start over from [get the code](#get-the-code) step.
 To upgrade LEDSpicer from git, you only need to:
