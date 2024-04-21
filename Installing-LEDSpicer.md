@@ -82,7 +82,8 @@ cd LEDSpicer # (or whatever the name you used to get the source code)
 ```
 **2**. Then run configure, the prefix and systconf can be other directories.
 I just used the most common ones.
-You will need to add here any LED controller hardware you want to include (you can add multiple controllers):
+You will need to add here any LED controller hardware you want to include (you can add multiple controllers)
+#### LED controllers.
 - `--enable-nanoled` Enables the output plugin nanoled \[default=no]
 - `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
 - `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
@@ -94,7 +95,7 @@ You will need to add here any LED controller hardware you want to include (you c
 
 #### MiSTer Systems
 
-For MiSTer systems, you will need to enable the mister flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
+If you are compiling for MiSTer FPGA systems, you will need to enable the mister-flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
 - `--enable-mister` Enables the MiSTer mode for mister systems.
 
 For more details, run `./configure --help`
