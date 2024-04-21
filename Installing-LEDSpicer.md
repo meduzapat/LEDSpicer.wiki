@@ -33,7 +33,7 @@ To upgrade LEDSpicer from git, you only need to:
     - `prefix=/usr`
     - Configs are located in `/etc`
 
-_These assumptions are for this example, please adjust the values for your system, you can use any place you find convenient for your prefix and etc directories._
+_These assumptions are for this example, please adjust the values for your system, you can use any place you find convenient for your `prefix` and `etc` directories._
 
 ### Needed programs and libraries
 
@@ -91,6 +91,11 @@ You will need to add here any LED controller hardware you want to include (you c
 - `--enable-howler` Enables the output plugin WolfWare Tech Holder \[default=no]
 - `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
 - `--enable-adalight` Enables the output plugin Adalight \[default=no]
+
+#### MiSTer Systems
+
+For MiSTer systems, you will need to enable the mister flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
+- `--enable-mister` Enables the MiSTer mode for mister systems.
 
 For more details, run `./configure --help`
 
