@@ -197,6 +197,10 @@ sudo make install
 sudo usermod -a -G users user #replace user with your username
 sudo usermod -a -G input user #replace user with your username
 ```
+if you are using serial devices like some ADA hardware add this:
+```sh
+sudo usermod -a -G dialout user #replace user with your username
+```
 
 ### Copy 21-ledspicer.rules rules file.
 
