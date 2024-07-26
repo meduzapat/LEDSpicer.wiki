@@ -47,6 +47,11 @@ And inside "Plugin file 1.xml" you can set your input plugins like this:
 ## Available Plugins
 
 This input plugins are currently available:
+* [Mame](#mame)
+* [Impulse](#impulse)
+* [Actions](#actions)
+* [Blinker](#blinker)
+* [Network](#network)
 
 ### Mame
 
@@ -105,25 +110,87 @@ There are 3 required parameters, the parameters must have the following values:
 >
         <!-- Example with element -->
         <map
-            type="Element"                  <!-- <<< Set it to Element  -->
-            target="P1_BUTTON1"    <!-- <<< The element to change -->
-            trigger="led0"                       <!-- <<< The mame event -->
-            color="White"                      <!-- <<< The color to change -->
-            filter="Normal"                    <!-- <<< Filter to use -->
+            type="Element"       <!-- <<< Set it to Element  -->
+            target="P1_BUTTON1"  <!-- <<< The element to change -->
+            trigger="led0"       <!-- <<< The mame event -->
+            color="White"        <!-- <<< The color to change -->
+            filter="Normal"      <!-- <<< Filter to use -->
         />
         <!-- Example with group -->
         <map
-            type="Group"                  <!--  <<< Set it to Group. -->
-            target="Group name"   <!--  <<< The group name. -->
-            trigger="led1"                   <!-- <<< The mame event. -->
-            color="White"                   <!-- <<< The color for the group. -->
-            filter="Normal"                 <!-- <<< The filter for the color. -->
+            type="Group"         <!--  <<< Set it to Group. -->
+            target="Group name"  <!--  <<< The group name. -->
+            trigger="led1"       <!-- <<< The mame event. -->
+            color="White"        <!-- <<< The color for the group. -->
+            filter="Normal"      <!-- <<< The filter for the color. -->
         />
 </LEDSpicer>
 ```
-
 ***
 ### Impulse
+
+This input plugin lights an element or group when an input is triggered.
+You can illuminate any element or group you wish and assign multiple triggers to the same element, such as a joystick with four directions.
+Additionally, you can use different colors for each direction if desired.
+
+#### Setup
+You will need to use `inputseeker` program in the terminal, to find the listenEvents and the triggers.
+
+#### Parameters
+* name that will be Impulse
+
+#### Example
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Input"
+	name="Impulse"
+>
+	<listenEvents>
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-event-joystick" />
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick" />
+	</listenEvents>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-event-joystick">
+		<map
+			type="Element"     <<< Set it to Element
+			target="P1_MOUSE1" <<< Element to light when the event is triggered.
+			trigger="272"      <<< The input code, use input seeker to find the correct value.
+			color="White"      <<< The color to use.
+			filter="Combine"   <<< Filter to use.
+		/>
+		<map
+			type="Element"
+			target="P1_BUTTON2"
+			trigger="306"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick">
+		<map
+			type="Element"
+			target="P2_BUTTON1"
+			trigger="305"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON2"
+			trigger="306"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON3"
+			trigger="311"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+</LEDSpicer>
+
 ### Actions
 ### Blinker
 ### Credits
