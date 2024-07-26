@@ -43,27 +43,21 @@ And inside "Plugin file 1.xml" you can set your input plugins like this:
 </LEDSpicer>
 ```
 
-## Available Plugins
+# Available Plugins
 
-This input plugins are currently available:
-* [Mame](#mame)
-* [Impulse](#impulse)
-* [Actions](#actions)
-* [Credits](#credits)
-* [Blinker](#blinker)
-* [Network](#network)
+This input plugins are currently available
 
-### Mame
+## Mame
 
 This input plugin listens for output from MAME on port 8000. By mapping elements and groups to specific MAME output events, you can control LEDs, knockers, lamps, solenoids, relays, switches, and more.
 Games like Galaga, Dig Dug, OutRun, Terminator 2, and many others, utilize MAME's output system.
 
 ### Setup
-**Step 1.**
+#### Step 1.
 To activate this feature, edit the mame.ini file in any MAME version after 0.107u4 and set the output to network.
 
-_Raspberry Pi Note: This feature does not currently work with any RetroArch-installed version of MAME. You will need to compile your own vanilla version of MAME on a Raspberry Pi to use this feature or use a core that provide output._
-_The first version of MAME to install cleanly on a Raspberry Pi is version 0.169._
+_Raspberry Pi Note: This feature does not currently work with any RetroArch-installed version of MAME. You will need to compile your own vanilla version of MAME on a Raspberry Pi to use this feature or use a core that provide output.
+The first version of MAME to install cleanly on a Raspberry Pi is version 0.169._
 
 ```sh
 output network
@@ -81,11 +75,11 @@ led0=0
 led1=1
 led1=0
 ```
-**Step 2.**
+#### Step 2.
 Create an input file and save it in the /usr/shared/ledspicer/profile/inputs folder (ex. `/usr/shared/ledspicer/inputs/digdug.xml`).
 See Parameters and Examples below for details.
 
-**Step 3.**
+#### Step 3.
 Add an input event to one of your profiles. (ex. `/usr/shared/ledspicer/profiles/profile_arcade.xml`, or `/usr/shared/ledspicer/profiles/arcade/digdug.xml`).
 
 Add the name of your input XML file to the profile:
@@ -94,13 +88,11 @@ Add the name of your input XML file to the profile:
     <input name="digdug"/>
 </inputs>
 ```
-#### Parameters
-There are 3 required parameters, the parameters must have the following values:
-* version="1.0"
-* type="Input"
-* name="Mame"
+### Parameters
+In addition to the standard input plugin parameters, the following parameters are required to use the Mame plugin
+* **name** that will be Mame
 
-#### Example
+### Example
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <LEDSpicer
@@ -127,22 +119,23 @@ There are 3 required parameters, the parameters must have the following values:
 </LEDSpicer>
 ```
 ***
-### Impulse
+## Impulse
 
 This input plugin lights an element or group when an input is triggered.
 You can illuminate any element or group you wish and assign multiple triggers to the same element, such as a joystick with four directions.
 Additionally, you can use different colors for each direction if desired.
 
-#### Setup
+### Setup
 You will need to use `inputseeker` program in the terminal, to find the listenEvents and the triggers.
 
-#### Parameters
+### Parameters
+In addition to the standard input plugin parameters, the following parameters are required to use the Impulse plugin
 * name that will be Impulse
 
-#### listenEvents
+### listenEvents
 A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
 
-#### Example
+### Example
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <LEDSpicer
@@ -196,7 +189,7 @@ A list of one ore more device IDs used in the action. You can find this informat
 </LEDSpicer>
 ```
 ***
-### Actions
+## Actions
 
 This Input plugin allows the creation for interactive, guided events using a series of blinking elements.
 A configured element or group blinks until it's trigger is clicked, followed by the next specified element or group.
@@ -205,7 +198,7 @@ For example an action can be configured so that when the profile is loaded, COIN
 
 This plugin also allows you to trigger an event with a button push. For example the Pause button can be configured to blink until you press it a second time.
 
-#### Setup
+### Setup
 You will need to use `inputseeker` program in the terminal, to find the listenEvents and the triggers.
 Also note about the use of the GPIO on a Raspberry Pi as input. By Default the GPIO pins do not show in `inputseeker` or `/dev/input/by-id`. To use GPIO pins, you'll need to create a `UDEV` rule. 
 ```ini
@@ -217,18 +210,18 @@ SUBSYSTEM=="input", SUBSYSTEMS=="input", ATTRS{name}=="gpio_keys", SYMLINK+="inp
 # save and close and restart, or reload the UDEV system
 # this UDEV rule will create a symlink in the /dev/input/by-id directory, which can then be seen by the inputseeker app. 
 ```
-#### Parameters
+### Parameters
 In addition to the standard input plugin parameters, the following parameters are required to use the Actions plugin
 * **name** that will be Actions
-* **speed** Sets the blinking speed, like every other speed, from VerySlow to VeryFast.
+* **speed** Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
 * **linkedTriggers** This is used to group maps together. To do this, form a list of maps, create a comma-separated list of one or more triggers by using their position, starting from zero, to create a flow from one map to the next in the action.
 Use a pipe | to separate groups from each other, like this: `linkedTriggers=0,1|2,3`. This example will create two linked groups with two maps each; the first map in every group will start blinking when the profile is loaded, you can set any order you want.
 Any unlinked map will act as a toggle switch.
 
-#### listenEvents
+### listenEvents
 A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
 
-#### Example
+### Example
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <LEDSpicer
@@ -312,7 +305,47 @@ A list of one ore more device IDs used in the action. You can find this informat
 </LEDSpicer>
 ```
 ***
-### Blinker
+## Blinker
+This Input plugin will blink an element or group after an input trigger.
 
-### Credits
-### Network
+### Parameters
+In addition to the standard input plugin parameters, the following parameters are required to use the Blinker plugin
+* **name** that will be Blinker
+* **times** the number of times to blink after the trigger.
+* **speed** Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
+
+### Example
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Input"
+	name="Blinker"
+	speed="Normal"
+>
+	<listenEvents>
+		<listenEvent name="some-system-event-joystick" />
+	</listenEvents>
+	<maps source="some-system-event-joystick">
+		<map
+			type="Element"
+			target="P1_BUTTON1"
+			trigger="305"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P1_BUTTON2"
+			trigger="306"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+</LEDSpicer>
+```
+***
+## Credits
+
+## Network
+
