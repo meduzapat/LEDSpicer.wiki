@@ -107,7 +107,7 @@ GroovyGameGear GP-Wiz49 is a USB joystick device with 49-way support.
 
 - *Name*: GPWiz49
 - *boardId*: Not required if you have only one with the ID 1, but required if you have multiples of the same hardware connected or the ID is not 1. The board id is provided by the manufacturer.
-- *williams handles*: true|false handle the Williams Sinistar hardware.
+- *williams handles*: True|False handle the Williams Sinistar hardware.
 
 === Settings Examples
 
