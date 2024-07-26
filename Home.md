@@ -26,14 +26,14 @@ In the spirit of open-source collaboration, Linux users now have a new ally in L
 
 ## 🕹️ The Arcade Linux Fusion:
 
-Delve into the arcade Linux universe with LEDSpicer, seamlessly intertwining with distributions like Raspbian, RetroArch, and more. Elevate your gaming haven with the perfect marriage of LEDs, joystick precision, and the expansive world of arcade Linux distributions.
+Dig into the arcade Linux universe with LEDSpicer, seamlessly intertwining with distributions like Raspbian, RetroArch, and more. Elevate your gaming haven with the perfect marriage of LEDs, joystick precision, and the expansive world of arcade Linux distributions.
 
 Now, why the name LEDSpicer, you ask? Well, I'm no wordsmith, so I enlisted the help of my brilliant wife. After an elaborate explanation of the program's essence, she conjured up the name. Don't fancy it? Take it up with her – best of luck!
 Some people start calling it Splicer, for short !! 😃 
 
 Embark on this luminous journey with LEDSpicer, where LEDs transcend mere illumination to become a vibrant expression of your joystick-driven creativity. Let the light show begin! 💫
 
-## Supported Boards:
+## Supported LED Hardware:
 
 - [**Ultimarc Ultimate I/O**](http://www.ultimarc.com/ipacuio.html) (96 LEDs).
 - [**Ultimarc PacLed64**](http://www.ultimarc.com/pacled64.html) (64 LEDs).
