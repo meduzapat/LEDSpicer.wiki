@@ -25,7 +25,6 @@ And inside "Plugin file 1.xml" you can set your input plugins like this:
     version="1.0"
     type="Input"
     name="Plugin Name"
-    listenEvents="comma_separated, list_of_devices"
 >
     <map
         type="Group"
@@ -50,6 +49,7 @@ This input plugins are currently available:
 * [Mame](#mame)
 * [Impulse](#impulse)
 * [Actions](#actions)
+* [Credits](#credits)
 * [Blinker](#blinker)
 * [Network](#network)
 
@@ -139,7 +139,11 @@ You will need to use `inputseeker` program in the terminal, to find the listenEv
 #### Parameters
 * name that will be Impulse
 
+#### listenEvents
+A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
+
 #### Example
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <LEDSpicer
 	version="1.0"
@@ -190,8 +194,125 @@ You will need to use `inputseeker` program in the terminal, to find the listenEv
 		/>
 	</maps>
 </LEDSpicer>
-
+```
+***
 ### Actions
+
+This Input plugin allows the creation for interactive, guided events using a series of blinking elements.
+A configured element or group blinks until it's trigger is clicked, followed by the next specified element or group.
+It is possible to link together two or more elements or groups in a series, to guide the user through a pre-established process.
+For example an action can be configured so that when the profile is loaded, COIN1 will begin blinking and continue until a coin is inserted, at which time, it will stop blinking and START1 will then blink until it's clicked.
+
+This plugin also allows you to trigger an event with a button push. For example the Pause button can be configured to blink until you press it a second time.
+
+#### Setup
+You will need to use `inputseeker` program in the terminal, to find the listenEvents and the triggers.
+Also note about the use of the GPIO on a Raspberry Pi as input. By Default the GPIO pins do not show in `inputseeker` or `/dev/input/by-id`. To use GPIO pins, you'll need to create a `UDEV` rule. 
+```ini
+#create a UDEV rule
+sudo pico /etc/udev/rules.d/20-gpio.rules
+
+#in the file add this line: 
+SUBSYSTEM=="input", SUBSYSTEMS=="input", ATTRS{name}=="gpio_keys", SYMLINK+="input/by-id/gpio-event-keyboard"
+# save and close and restart, or reload the UDEV system
+# this UDEV rule will create a symlink in the /dev/input/by-id directory, which can then be seen by the inputseeker app. 
+```
+#### Parameters
+In addition to the standard input plugin parameters, the following parameters are required to use the Actions plugin
+* **name** that will be Actions
+* **speed** Sets the blinking speed, like every other speed, from VerySlow to VeryFast.
+* **linkedTriggers** This is used to group maps together. To do this, form a list of maps, create a comma-separated list of one or more triggers by using their position, starting from zero, to create a flow from one map to the next in the action.
+Use a pipe | to separate groups from each other, like this: `linkedTriggers=0,1|2,3`. This example will create two linked groups with two maps each; the first map in every group will start blinking when the profile is loaded, you can set any order you want.
+Any unlinked map will act as a toggle switch.
+
+#### listenEvents
+A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
+
+#### Example
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Input"
+	name="Actions"
+	speed="Normal"
+	linkedTriggers="1,0|2,3|5,7,6,4"
+>
+	<listenEvents>
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-event-joystick" />
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick" />
+	</listenEvents>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-event-joystick">
+		<map
+			type="Element"
+			target="P1_BUTTON1"
+			trigger="305"
+			color="Red"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P1_BUTTON2"
+			trigger="306"
+			color="Red"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P1_BUTTON3"
+			trigger="311"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick">
+		<map
+			type="Element"
+			target="P2_BUTTON1"
+			trigger="305"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON2"
+			trigger="306"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON3"
+			trigger="311"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON4"
+			trigger="318"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON5"
+			trigger="304"
+			color="Blue"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_BUTTON6"
+			trigger="307"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+</LEDSpicer>
+```
+***
 ### Blinker
+
 ### Credits
 ### Network
