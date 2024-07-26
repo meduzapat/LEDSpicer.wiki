@@ -48,9 +48,83 @@ And inside "Plugin file 1.xml" you can set your input plugins like this:
 
 This input plugins are currently available:
 
-Mame
-Impulse
-Actions
-Blinker
-Credits
-Network
+### Mame
+
+This input plugin listens for output from MAME on port 8000. By mapping elements and groups to specific MAME output events, you can control LEDs, knockers, lamps, solenoids, relays, switches, and more.
+Games like Galaga, Dig Dug, OutRun, Terminator 2, and many others, utilize MAME's output system.
+
+### Setup
+**Step 1.**
+To activate this feature, edit the mame.ini file in any MAME version after 0.107u4 and set the output to network.
+
+_Raspberry Pi Note: This feature does not currently work with any RetroArch-installed version of MAME. You will need to compile your own vanilla version of MAME on a Raspberry Pi to use this feature or use a core that provide output._
+_The first version of MAME to install cleanly on a Raspberry Pi is version 0.169._
+
+```sh
+output network
+```
+Or pass `-output network` on the command line.
+
+To find events being reported by Mame on port 8000, use the following command:
+```sh
+nc -v localhost 8000
+```
+Once you have a list of events being used for a specific game, you can add them to an inputs profile. Common events reported by Mame may look like
+```sh
+led0=1
+led0=0
+led1=1
+led1=0
+```
+**Step 2.**
+Create an input file and save it in the /usr/shared/ledspicer/profile/inputs folder (ex. `/usr/shared/ledspicer/inputs/digdug.xml`).
+See Parameters and Examples below for details.
+
+**Step 3.**
+Add an input event to one of your profiles. (ex. `/usr/shared/ledspicer/profiles/profile_arcade.xml`, or `/usr/shared/ledspicer/profiles/arcade/digdug.xml`).
+
+Add the name of your input XML file to the profile:
+```xml
+<inputs>
+    <input name="digdug"/>
+</inputs>
+```
+#### Parameters
+There are 3 required parameters, the parameters must have the following values:
+* version="1.0"
+* type="Input"
+* name="Mame"
+
+#### Example
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+    version="1.0"
+    type="Input"
+    name="Mame"
+>
+        <!-- Example with element -->
+        <map
+            type="Element"                  <!-- <<< Set it to Element  -->
+            target="P1_BUTTON1"    <!-- <<< The element to change -->
+            trigger="led0"                       <!-- <<< The mame event -->
+            color="White"                      <!-- <<< The color to change -->
+            filter="Normal"                    <!-- <<< Filter to use -->
+        />
+        <!-- Example with group -->
+        <map
+            type="Group"                  <!--  <<< Set it to Group. -->
+            target="Group name"   <!--  <<< The group name. -->
+            trigger="led1"                   <!-- <<< The mame event. -->
+            color="White"                   <!-- <<< The color for the group. -->
+            filter="Normal"                 <!-- <<< The filter for the color. -->
+        />
+</LEDSpicer>
+```
+
+***
+### Impulse
+### Actions
+### Blinker
+### Credits
+### Network
