@@ -89,8 +89,8 @@ Add the name of your input XML file to the profile:
 </inputs>
 ```
 ### Parameters
-In addition to the standard input plugin parameters, the following parameters are required to use the Mame plugin
-* **name** that will be Mame
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Mame plugin
+* **name** (required) that will be Mame
 
 ### Example
 ```xml
@@ -129,8 +129,8 @@ Additionally, you can use different colors for each direction if desired.
 You will need to use `inputseeker` program in the terminal, to find the listenEvents and the triggers.
 
 ### Parameters
-In addition to the standard input plugin parameters, the following parameters are required to use the Impulse plugin
-* name that will be Impulse
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Impulse plugin
+* name _(required)_ that will be Impulse
 
 ### listenEvents
 A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
@@ -211,10 +211,11 @@ SUBSYSTEM=="input", SUBSYSTEMS=="input", ATTRS{name}=="gpio_keys", SYMLINK+="inp
 # this UDEV rule will create a symlink in the /dev/input/by-id directory, which can then be seen by the inputseeker app. 
 ```
 ### Parameters
-In addition to the standard input plugin parameters, the following parameters are required to use the Actions plugin
-* **name** that will be Actions
-* **speed** Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
-* **linkedTriggers** This is used to group maps together. To do this, form a list of maps, create a comma-separated list of one or more triggers by using their position, starting from zero, to create a flow from one map to the next in the action.
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Actions plugin
+* **name** _(required)_ that will be Actions
+* **blink** _(optional, default to True)_ If set the false, the map will stay on instead of blinking.
+* **speed** _(optional, default to Normal)_ Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
+* **linkedTriggers** _(optional)_ This is used to group maps together. To do this, from the list of maps, create a comma-separated list of one or more triggers by using their position, starting from zero, to create a flow from one map to the next in the action.
 Use a pipe | to separate groups from each other, like this: `linkedTriggers=0,1|2,3`. This example will create two linked groups with two maps each; the first map in every group will start blinking when the profile is loaded, you can set any order you want.
 Any unlinked map will act as a toggle switch.
 
@@ -309,10 +310,10 @@ A list of one ore more device IDs used in the action. You can find this informat
 This Input plugin will blink an element or group after an input trigger.
 
 ### Parameters
-In addition to the standard input plugin parameters, the following parameters are required to use the Blinker plugin
-* **name** that will be Blinker
-* **times** the number of times to blink after the trigger.
-* **speed** Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Blinker plugin
+* **name** _(required)_ that will be Blinker
+* **times** _(optional, default to 5)_ the number of times to blink after the trigger.
+* **speed** _(optional, default to Normal)_ Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
 
 ### Example
 ```xml
@@ -346,13 +347,89 @@ In addition to the standard input plugin parameters, the following parameters ar
 ```
 ***
 ## Credits
-
+This plugin is similar to actions but is more related to `COIN` and `START` elements iterations, providing a more complex set of options.
+### Parameters
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Credits plugin
+* **name** _(required)_ that will be Credits
+* **speed** _(optional, default to Normal)_ Controls the blinking speed. VerySlow, Slow, Normal, Fast, VeryFast are acceptable values.
+* **linkedTriggers** _(required)_ This is used to group maps together. To do this, from the list of maps, create a comma-separated list of one or more triggers by using their position, starting from zero, to define the `COIN` -> `START` iteration.
+Use a pipe | to separate groups from each other, like this: `linkedTriggers=0,1|2,3`. This example will create two linked groups with two maps each; the first map in every group will be the `COIN` and with start blinking when the profile is loaded, you can set any order you want.
+One `COIN` can handle one or more START.
+Any unlinked map will be ignored.
+- **once** _(optional default to False)_ Then this flag is set the iteration will end after the first `coin -> start` iteration.
+- **alwaysOn** _(optional default to False)_ This flag will keep the `COIN` map blinking all the time, also will override once.
+- **coinsPerCredit** _(optional default to 1)_ For some games you need more that one token to issue a credit, you can set that here.
+- **mode** _(optional default to Multi)_ You can set Multi or Single.
+  - **Multi** The `COIN` map will blink, and accept input, until all `START` are activated by inserting credits.
+  - **Single** The `COIN` map will blink until the first `START` is activated by inserting credits, but it will remain active, so more credits can be added and other `START` can get activated.
+### listenEvents
+A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
+### Example
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<LEDSpicer
+	version="1.0"
+	type="Input"
+	name="Credits"
+	speed="Normal"
+	linkedTriggers="2,0,1|3,4"
+	mode="Multi"
+	once="False"
+	alwaysOn="False"
+	coinsPerCredit="1"
+>
+	<listenEvents>
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-event-joystick" />
+		<listenEvent name="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick" />
+	</listenEvents>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-event-joystick">
+		<map
+			type="Element"
+			target="P1_BUTTON1"
+			trigger="305"
+			color="Red"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P1_BUTTON2"
+			trigger="306"
+			color="Red"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P1_COIN"
+			trigger="309"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+	<maps source="usb-HID_0838:8918_E462B02353194D32-if01-event-joystick">
+		<map
+			type="Element"
+			target="P2_COIN"
+			trigger="309"
+			color="Red"
+			filter="Combine"
+		/>
+		<map
+			type="Element"
+			target="P2_START"
+			trigger="313"
+			color="Blue"
+			filter="Combine"
+		/>
+	</maps>
+</LEDSpicer>
+```
+***
 ## Network
 This input plugin will listen to port 16162 for incoming messages and map them to elements / groups.
 
 ### Parameters
-In addition to the standard input plugin parameters, the following parameters are required to use the Network plugin
-* **name** that will be Network
+In addition to the standard input plugin parameters, the following parameters are required or can be used to configure the Network plugin
+* **name** _(required)_ that will be Network
 ### Example
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
