@@ -356,12 +356,12 @@ In addition to the standard input plugin parameters, the following parameters ar
 Use a pipe | to separate groups from each other, like this: `linkedTriggers=0,1|2,3`. This example will create two linked groups with two maps each; the first map in every group will be the `COIN` and with start blinking when the profile is loaded, you can set any order you want.
 One `COIN` can handle one or more START.
 Any unlinked map will be ignored.
-- **once** _(optional default to False)_ Then this flag is set the iteration will end after the first `coin -> start` iteration.
-- **alwaysOn** _(optional default to False)_ This flag will keep the `COIN` map blinking all the time, also will override once.
-- **coinsPerCredit** _(optional default to 1)_ For some games you need more that one token to issue a credit, you can set that here.
-- **mode** _(optional default to Multi)_ You can set Multi or Single.
-  - **Multi** The `COIN` map will blink, and accept input, until all `START` are activated by inserting credits.
-  - **Single** The `COIN` map will blink until the first `START` is activated by inserting credits, but it will remain active, so more credits can be added and other `START` can get activated.
+- **once** _(optional default to False)_ When this flag is set the iteration will end after the first full `coin -> start` iteration.
+- **alwaysOn** _(optional default to False)_ This flag will keep the `COIN` map blinking all the time, also will override "once" parameter.
+- **coinsPerCredit** _(optional default to 1)_ For some games you need more than one token to issue a credit, you can set that here.
+- **mode** _(optional default to Multi)_ You can set it to Multi or Single.
+  - **Multi** The `COIN` map will blink, and accept input until all `START` maps are activated by inserting credits.
+  - **Single** The `COIN` map will blink until the first `START` map is activated by inserting credits, but it will remain active so more credits can be added and other `START` can get activated.
 ### listenEvents
 A list of one ore more device IDs used in the action. You can find this information using `inputseeker` from the terminal, or by listing the input `ls /dev/input/by-id`
 ### Example
