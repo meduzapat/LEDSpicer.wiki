@@ -2,15 +2,16 @@
 
 == The File
 
-The colors file is a configuration file used to define the different colors that the program will use to colorize the elements on the layout.
+The colors file is a configuration file used to define the different colors that the program will use to colorize elements on the layout.
 
-Why a color file and not just using some color like, "red", #F03244 or rgb(11,22,33)? because every system with have a different intensity for every color, what is color for my system, maybe looks pink on other system, so now if we say Red, we now is the color red and we will modify the file so it looks like red on our system.
+Why use a colors file instead of specifying colors directly, like `red`, `#F03244`, or `rgb(11,22,33)`?
+Because each system may render colors with different intensities. What appears as red on my system might look pink on another system. By defining colors in a colors file, we ensure that "red" looks red on any system, and we can adjust it as needed.
 
-One important thing about the color file is that any animation using its color names will be compatible only with that color file.
+One important thing to note is that any animation using the color names from the colors file will only be compatible with that specific file.
 
-Therefore, if you create your custom file, any animation created will be compatible only with that color file.
+Therefore, if you create a custom colors file, any animations created will only be compatible with that file.
 
-The color files are located inside /usr/shared/ledspicer/.
+The color files are located inside `/usr/shared/ledspicer/`.
 
 == Special Colors (Pseudo colors)
 
@@ -18,7 +19,7 @@ LEDSpicer uses some color names to denote special colors or functionality. The l
 
 1. `On`: This color indicates that the element will be on.
 2. `Off`: This color indicates that the element will be off.
-3. `Random`: This color means that the element color will be decided randomly based on the other colors in the list of random picks inside the ledspicer.conf.
+3. `Random`: This color means that the element color will be decided randomly based on the other colors in the list of random picks inside the `ledspicer.conf`.
 
 == Root
 
