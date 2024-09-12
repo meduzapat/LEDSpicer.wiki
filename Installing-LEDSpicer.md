@@ -59,8 +59,10 @@ Debian/Ubuntu-based systems can install them using:
 sudo apt install build-essential pkg-config libtool libtinyxml2-dev libusb-1.0-0-dev libpthread-stubs0-dev -y
 # optional for pulseaudio plugin:
 sudo apt install libpulse-dev -y
+# optional for pipewire plugin (still BETA):
+sudo apt install libpipewire-0.3-dev -y
 # optional for raspberry GPIO plugin:
-sudo apt-get install pigpio
+sudo apt install pigpio -y
 ```
 ## Compiling
 ### Get the code
