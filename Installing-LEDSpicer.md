@@ -37,7 +37,7 @@ _These assumptions are for this example, please adjust the values for your syste
 
 ### Needed programs and libraries
 
-**Essential:**
+#### Essential:
 - `build-essential` (with a C++11 compiler)
 - `pkg-config`
 - `autoconf` (autotools)
@@ -46,7 +46,7 @@ _These assumptions are for this example, please adjust the values for your syste
 
 *Note: Distros may or may not install these programs by default. If not, refer to the error/solution section.*
 
-**Libraries:**
+#### Libraries:
 - `libusb-1.0`
 - `tinyxml2 6.0`
 - `libpthread-stubs0-dev`
@@ -77,14 +77,19 @@ Two options
 _It is up to you, both ways will retrieve the same code._
 
 ### Prepare tools
+
 **1**. Run autogen to generate configure script.
+
 ```sh
 cd LEDSpicer # (or whatever the name you used to get the source code)
 ./autogen.sh
 ```
+
 **2**. Then run configure, the prefix and systconf can be other directories.
+
 I just used the most common ones.
 You will need to add here any LED controller hardware you want to include (you can add multiple controllers)
+
 #### LED controllers.
 - `--enable-nanoled` Enables the output plugin nanoled \[default=no]
 - `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
@@ -108,7 +113,7 @@ Run:
 ```
 _Don't forget to add the devices here._
 
-**Possible errors:**
+#### Possible errors:
 
 - Error:
 ```sh
@@ -176,7 +181,7 @@ use this command to find it:
 pkg-config --short-errors --modversion tinyxml2
 ```
 
-If you get an error, go back to step #1 and check you don't missed anything, or contact me on FB or by email.
+If you get an error, go back to step #1 and check that you don't missed anything, or contact me on Discord, FB or by email (check footer).
 
 **3**. Then compile with:
 
