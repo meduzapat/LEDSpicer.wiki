@@ -201,12 +201,12 @@ sudo make install
 ### Add your user to users and input groups:
 
 ```sh
-sudo usermod -a -G users user #replace user with your username
-sudo usermod -a -G input user #replace user with your username
+sudo usermod -aG users user #replace user with your username
+sudo usermod -aG input user #replace user with your username
 ```
 if you are using serial devices like some ADA hardware add this:
 ```sh
-sudo usermod -a -G dialout user #replace user with your username
+sudo usermod -aG dialout user #replace user with your username
 ```
 
 ### Copy 21-ledspicer.rules rules file.
@@ -273,3 +273,17 @@ To solve this, you can download the tinyxml code and compile it over the other a
 I found an issue if you run the program as root, the pulseaudio plugin gets no input, that is because the user and root are different users, I'm working to solve this by added the user ID on the config and relax the running user to that user, but for now the only two solutions are: run the program as the user, or run pulseaudio system-wide.
 ### Running LEDSpicer as non-root
 If you run the program as a normal user, you will need to give rights to your user to access any hardware you want to use, USB is mandatory, then inputs devices if you use the input plugins, if you get an error about not opening a device most likely is rights or wrong config.
+### Raspberry Pi
+If you get this error while running as a normal user:
+```txt
+Initializing Device Raspberry PI GPIO
+2024-09-12 03:25:07 initCheckPermitted: 
++---------------------------------------------------------+
+|Sorry, you don't have permission to run this program.    |
+|Try running as root, e.g. precede the command with sudo. |
++---------------------------------------------------------+
+
+
+Program terminated by error: Failed to initialized Raspberry PI GPIO
+```
+this is because your user don't have access to the GPIO hardware, to solve this run the program as ROOT, trying to add your user to gpio group looks like is not working for this library.
