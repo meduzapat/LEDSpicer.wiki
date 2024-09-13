@@ -85,19 +85,19 @@ _It is up to you, both ways will retrieve the same code._
 
 ### Prepare tools
 
-**1**. Run autogen to generate configure script.
+#### 1. Run autogen to generate configure script.
 
 ```sh
 cd LEDSpicer # (or whatever the name you used to get the source code)
 ./autogen.sh
 ```
 
-**2**. Then run configure, the prefix and systconf can be other directories.
+#### 2. Then run configure, the prefix and systconf can be other directories.
 
 I just used the most common ones.
 You will need to add here any LED controller hardware you want to include (you can add multiple controllers)
 
-#### LED controllers.
+##### LED controllers.
 - `--enable-nanoled` Enables the output plugin nanoled \[default=no]
 - `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
 - `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
@@ -107,7 +107,7 @@ You will need to add here any LED controller hardware you want to include (you c
 - `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
 - `--enable-adalight` Enables the output plugin Adalight \[default=no]
 
-#### MiSTer Systems
+##### MiSTer Systems
 
 If you are compiling for MiSTer FPGA systems, you will need to enable the mister-flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
 - `--enable-mister` Enables the MiSTer mode for mister systems.
@@ -120,7 +120,7 @@ Run:
 ```
 _Don't forget to add the devices here._
 
-#### Possible errors:
+##### Possible errors:
 
 - Error:
 ```sh
@@ -190,22 +190,20 @@ pkg-config --short-errors --modversion tinyxml2
 
 If you get an error, go back to step #1 and check that you don't missed anything, or contact me on Discord, FB or by email (check footer).
 
-**3**. Then compile with:
+#### 3. Then compile with:
 
 ```sh
 make
 ```
 
-## Installing
-
-Install
+##### Install
 ```sh
 sudo make install
 ```
 
-**4**. Set rights for normal users (this step is optional if you want to run as root, root already have access to the USB and inputs):
+#### 4. Set rights for normal users (this step is optional if you want to run as root, root already have access to the USB and inputs):
 
-### Add your user to users and input groups:
+##### Add your user to users and input groups:
 
 ```sh
 sudo usermod -aG users user #replace user with your username
@@ -216,7 +214,7 @@ if you are using serial devices like some ADA hardware add this:
 sudo usermod -aG dialout user #replace user with your username
 ```
 
-### Copy 21-ledspicer.rules rules file.
+##### Copy 21-ledspicer.rules rules file.
 
 ```sh
 sudo cp /usr/share/doc/ledspicer/examples/21-ledspicer.rules /etc/udev/rules.d/
@@ -224,7 +222,7 @@ sudo chmod 744 /etc/udev/rules.d/21-ledspicer.rules
 sudo udevadm control --reload-rules && udevadm trigger
 ```
 
-**6**. Copy and edit config 
+#### 5. Copy and edit config 
 
 ```sh
 sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc
@@ -233,7 +231,7 @@ sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc
 Now you need to edit your config file with your hardware values or use [LEDSpicerUI](https://github.com/meduzapat/LEDSpicerUI) (very experimental) to create one for you.
 Follow [this guide](https://sourceforge.net/p/ledspicer/wiki/Configuration/) if you need help.
 
-**7**. Tests
+#### 6. Tests
 
 After this you will be all set, to test the program run this:
 ```sh
