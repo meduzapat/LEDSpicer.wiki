@@ -66,22 +66,38 @@ sudo apt install pigpio -y
 ```
 ## Compiling
 ### Get the code
-Two options
+There are two recommended ways to get the code:
 
-1. git _(recommended)_
+1. **Using Git (Recommended):**
 
-Install git if not installed:
-```sh
-sudo apt install git -y
-```
-Clone the code locally
-```sh
-git clone https://github.com/meduzapat/LEDSpicer.git
-```
+   Install Git if it's not already installed:
 
-2. download the tar.gz file and decompress
+   ```sh
+   sudo apt install git -y
+   ```
 
-_It is up to you, both ways will retrieve the same code._
+   Clone the code locally:
+
+   ```sh
+   git clone https://github.com/meduzapat/LEDSpicer.git
+   ```
+
+2. **Download the tar.gz File and Decompress:**
+
+   You can also download the tar.gz file from the following link and decompress it:
+
+   [Download LEDSpicer Latest Release](https://github.com/meduzapat/LEDSpicer/archive/refs/tags/latest.tar.gz)
+
+   After downloading, decompress the file using:
+
+   ```sh
+   wget https://github.com/meduzapat/LEDSpicer/archive/refs/tags/latest.tar.gz
+   tar -xvzf latest.tar.gz
+   ```
+
+**Note:** Replace `latest` with the actual version number if needed. The version `0.6.3.1` is just an example; ensure you are using the latest release version available on the GitHub repository.
+
+_Both methods will retrieve the same code; choose the one you prefer._
 
 ### Prepare tools
 
