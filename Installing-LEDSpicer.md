@@ -95,7 +95,7 @@ There are two recommended ways to get the code:
    tar -xvzf latest.tar.gz
    ```
 
-**Note:** Replace `latest` with the actual version number if needed. The version `0.6.3.1` is just an example; ensure you are using the latest release version available on the GitHub repository.
+**Note:** Replace `latest` with the actual version number if needed.
 
 _Both methods will retrieve the same code; choose the one you prefer._
 
