@@ -68,10 +68,17 @@ sudo apt install pigpio -y
 ### Get the code
 Two options
 
-1.  _(recommended)_ git
-    1. You will need git
-    2. `sudo apt install git -y`
-    3. `git clone https://github.com/meduzapat/LEDSpicer.git`
+1. git _(recommended)_
+
+Install git if not installed:
+```sh
+sudo apt install git -y
+```
+Clone the code locally
+```sh
+git clone https://github.com/meduzapat/LEDSpicer.git
+```
+
 2. download the tar.gz file and decompress
 
 _It is up to you, both ways will retrieve the same code._
@@ -274,7 +281,7 @@ I found an issue if you run the program as root, the pulseaudio plugin gets no i
 ### Running LEDSpicer as non-root
 If you run the program as a normal user, you will need to give rights to your user to access any hardware you want to use, USB is mandatory, then inputs devices if you use the input plugins, if you get an error about not opening a device most likely is rights or wrong config.
 ### Raspberry Pi
-If you get this error while running as a normal user:
+If you encounter this error while running the program as a normal user:
 ```txt
 Initializing Device Raspberry PI GPIO
 2024-09-12 03:25:07 initCheckPermitted: 
@@ -286,4 +293,26 @@ Initializing Device Raspberry PI GPIO
 
 Program terminated by error: Failed to initialized Raspberry PI GPIO
 ```
-this is because your user don't have access to the GPIO hardware, to solve this run the program as ROOT, trying to add your user to gpio group looks like is not working for this library.
+This occurs because your user does not have access to the GPIO hardware. Running the program as root (using `sudo`) is a quick solution, but you can also create a udev rule to allow members of the `gpio` group to access `/dev/mem` without requiring root privileges.
+
+To do this, follow these steps:
+1. **Create a udev rule:**
+    Open a new udev rule file in the editor:
+    ```sh
+    sudo nano /etc/udev/rules.d/99-dev-mem.rules
+    ```
+2. Add the following line:
+    ```txt
+    SUBSYSTEM=="mem", KERNEL=="mem", GROUP="gpio", MODE="0660"
+    ```
+3. Reload the udev rules or reboot:
+    To apply the changes immediately, run:
+    ```sh
+    sudo udevadm control --reload-rules
+    sudo udevadm trigger
+    ```
+    Alternatively, you can reboot the system:
+    ```sh
+    sudo reboot
+    ```
+    These steps should grant the necessary permissions for your user to access the GPIO hardware without running the program as root.
