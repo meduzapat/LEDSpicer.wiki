@@ -107,7 +107,7 @@ You will need to add here any LED controller hardware you want to include (you c
 - `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
 - `--enable-adalight` Enables the output plugin Adalight \[default=no]
 
-##### MiSTer Systems
+##### MiSTer Systems.
 
 If you are compiling for MiSTer FPGA systems, you will need to enable the mister-flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
 - `--enable-mister` Enables the MiSTer mode for mister systems.
@@ -120,7 +120,7 @@ Run:
 ```
 _Don't forget to add the devices here._
 
-##### Possible errors:
+##### Possible errors.
 
 - Error:
 ```sh
