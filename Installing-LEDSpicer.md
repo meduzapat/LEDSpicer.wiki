@@ -228,7 +228,7 @@ sudo chmod 744 /etc/udev/rules.d/21-ledspicer.rules
 sudo udevadm control --reload-rules && udevadm trigger
 ```
 
-#### 5. Copy and edit config 
+#### 5. Copy and edit config.
 
 ```sh
 sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc
@@ -237,7 +237,7 @@ sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc
 Now you need to edit your config file with your hardware values or use [LEDSpicerUI](https://github.com/meduzapat/LEDSpicerUI) (very experimental) to create one for you.
 Follow [this guide](https://sourceforge.net/p/ledspicer/wiki/Configuration/) if you need help.
 
-#### 6. Tests
+#### 6. Tests.
 
 After this you will be all set, to test the program run this:
 ```sh
