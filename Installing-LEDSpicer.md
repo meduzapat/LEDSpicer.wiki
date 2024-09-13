@@ -190,20 +190,22 @@ pkg-config --short-errors --modversion tinyxml2
 
 If you get an error, go back to step #1 and check that you don't missed anything, or contact me on Discord, FB or by email (check footer).
 
-#### 3. Then compile with:
+#### 3. Compile and Install.
 
+Compile running:
 ```sh
 make
 ```
 
-##### Install
+Install running:
 ```sh
 sudo make install
 ```
 
-#### 4. Set rights for normal users (this step is optional if you want to run as root, root already have access to the USB and inputs):
+#### 4. Set rights for normal users.
+_this step is optional if you want to run as ROOT, ROOT already have access to the USB, inputs and everything_
 
-##### Add your user to users and input groups:
+##### Add your user to users and input groups.
 
 ```sh
 sudo usermod -aG users user #replace user with your username
@@ -212,6 +214,10 @@ sudo usermod -aG input user #replace user with your username
 if you are using serial devices like some ADA hardware add this:
 ```sh
 sudo usermod -aG dialout user #replace user with your username
+```
+For Raspbery Pi if you are using the GPIO your user need to be in the gpio group:
+```sh
+sudo usermod -aG gpio user #replace user with your username (ex pi)
 ```
 
 ##### Copy 21-ledspicer.rules rules file.
