@@ -100,7 +100,9 @@ It supports two restrictors, but both will move to the same *ways* configuration
 == GroovyGameGear GP-Wiz49
 
 GroovyGameGear GP-Wiz49 is a USB joystick device with 49-way support.
+
 === Specifications
+
   * 49-way support
 
 === Options
