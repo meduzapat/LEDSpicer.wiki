@@ -305,40 +305,56 @@ This program  handles dynamic joystick & restrictor mode settings for:
 
 There are a few parameters required for each node, so that Rotator can make changes to the correct joystick for the correct player. 
 
-***name***: Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX
-***boardId***:  For USB restrictors, unnecessary if you only have one restrictor with ID 1.  
+***name***: Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX, TOS428
+***boardId***:  For USB restrictors only, unnecessary if you only have one restrictor with ID 1.  
     Specify a boardId if you ordered multiple of the same type to be used together on the same control panel (usually between 1-4 provided by the manufacturer).
-***port***: For SERIAL restrictors, unnecessary if you only have one GRS TOS Restrictor, the PORT will be detected automatically; In other cases, check the system to find the correct port number, if ignored, it will attempt to use /dev/ttyUSB0.
+***port***: For SERIAL restrictors only, unnecessary if you only have one GRS TOS Restrictor, the PORT will be detected automatically; In other cases, check the system to find the correct port number, if ignored, it will attempt to auto-detect the port.
 
 Additional parameters are available and vary depending on the hardware.  
 Please refer to the (restrictors and ratators section)[Restrictors And Rotators] or documented examples for details on these parameters and their specific requirements.
+
+Some hardware, like the servostik, can handle 2 restrictors per controller together, so changing one will also change the second, in this case if you set in the config, ex player 1 and player 2, and you move only player 1 the controller will move both anyway, so setting player 2 is optional in this case.
 
 #### Example Configurations 
 ```xml
 <restrictors>
 	<!-- Ultrastik -->
-    <!-- Player 1 with UltraStik -->
-    <restrictor name="UltraStik360" boardId="1" player="1" joystick="1" />
-    <!-- Player 2 with UltraStik. Has physical restrictor installed & has mouse mode enabled-->
-	<restrictor name="UltraStik360" boardId="2" player="2" joystick="1" hasRestrictor="true"  handleMouse="true" />
-
-    <!-- ServoStik -->
-   	<!-- Player 1 with ServoStik -->
-   	<restrictor name="ServoStik" boardId="1" player="1" joystick="1" />
-   	 	<!-- Player 2 with ServoStik -->
-      <restrictor name="ServoStik" boardId="2" player="2" joystick="1" />
-    
-    <!-- GPWiz49 -->
-    <!-- Player 1 with GPWiz49 & Happs 49-Way Joystick -->
-    <restrictor name="GPWiz49" boardId="1" player="1" joystick="1" />
-    <!-- Player 2 with GPWiz49 & Williams 49-Way Joystick -->
-    <restrictor name="GPWiz49" boardId="1" player="2" joystick="1"  williams="true" />
-    
-       <!-- GPWiz40 With Roto-X Rotary Control -->
-     <!-- The GPWiz40RotoX supports up to 2 joysticks per encoder. This requires additional map nodes for each joystick --> 
-    <restrictor name="GPWiz40RotoX" boardId="1">
+	<!-- Player 1 with UltraStik -->
+	<restrictor name="UltraStik360" boardId="1">
+		 <map player="1" joystick="1" id="1"/>
+	</restrictor>
+	<!-- Player 2 with UltraStik. Has physical restrictor installed & has mouse mode enabled-->
+	<restrictor name="UltraStik360" boardId="2" hasRestrictor="true" handleMouse="true">
+		<map player="2" joystick="1" id="1"/>
+	</restrictor>
+	<!-- ServoStik -->
+	<!-- Player 1 and player 2 (optional) with ServoStik -->
+	<restrictor name="ServoStik" boardId="1">
+		<map player="1" joystick="1" id="1"/>
+		<map player="2" joystick="1" id="2"/><!-- optional -->
+	</restrictor>
+	<!-- GPWiz49 -->
+	<!-- Player 1 with GPWiz49 & Happs 49-Way Joystick -->
+	<restrictor name="GPWiz49" boardId="1">
+		<map player="1" joystick="1" id="1"/>
+	</restrictor>
+	<!-- Player 2 with GPWiz49 & Williams 49-Way Joystick -->
+	<restrictor name="GPWiz49" boardId="2" williams="true" />
+		<map player="1" joystick="1" id="1"/>
+	</restrictor>    
+	<!-- GPWiz40 With Roto-X Rotary Control -->
+	<!-- The GPWiz40RotoX supports up to 2 joysticks per encoder!-->
+	<restrictor name="GPWiz40RotoX" boardId="1">
 		<map player="1" joystick="1" id="1"/>
 		<map player="2" joystick="1" id="2"/>
+	</restrictor>
+	<!-- TOS428 Restrictor controller serial device -->
+	<!-- The TOS428 supports up to 4 restrictors per encoder!-->
+	<restrictor name="TOS428">
+		<map player="1" joystick="1" id="1"/>
+		<map player="2" joystick="1" id="2"/>
+		<map player="3" joystick="1" id="3"/>
+		<map player="4" joystick="1" id="4"/>
 	</restrictor>
 </restrictors>
 ```
