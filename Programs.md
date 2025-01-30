@@ -289,7 +289,7 @@ This program  handles dynamic joystick & restrictor mode settings for:
 - USB GroovyGameGear GP-Wiz49 with 49-way support.
 - SERIAL GRS TOS Restrictor.
 
-## Features:
+### Features:
 - Sets joystick encoder modes.
 - Loads joystick profiles into UltraStik 360.
 - Handles an unlimited number of devices per call.
