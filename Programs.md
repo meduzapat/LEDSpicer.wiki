@@ -313,7 +313,7 @@ There are a few parameters required for each node, so that Rotator can make chan
 ***port***: For SERIAL restrictors only, unnecessary if you only have one GRS TOS Restrictor, the PORT will be detected automatically; In other cases, check the system to find the correct port number, if ignored, it will attempt to auto-detect the port.
 
 Additional parameters are available and vary depending on the hardware.
-Please refer to the (restrictors and ratators section)[Restrictors And Rotators] or documented examples for details on these parameters and their specific requirements.
+Please refer to the [[restrictors and ratators section|Restrictors And Rotators]] or documented examples for details on these parameters and their specific requirements.
 
 Some hardware, like the servostik, can handle 2 restrictors per controller together, so changing one will also change the second, in this case if you set in the config, ex player 1 and player 2, and you move only player 1 the controller will move both anyway, so setting player 2 is optional in this case.
 
