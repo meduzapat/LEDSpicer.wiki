@@ -305,12 +305,14 @@ This program  handles dynamic joystick & restrictor mode settings for:
 
 There are a few parameters required for each node, so that Rotator can make changes to the correct joystick for the correct player. 
 
-***name***: Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX, TOS428
-***boardId***:  For USB restrictors only, unnecessary if you only have one restrictor with ID 1.  
+***name***: Name can be one of the following: UltraStik360, ServoStik, GPWiz49, GPWiz40RotoX, TOS428.
+
+***boardId***:  For USB restrictors only, unnecessary if you only have one restrictor with ID 1.
     Specify a boardId if you ordered multiple of the same type to be used together on the same control panel (usually between 1-4 provided by the manufacturer).
+
 ***port***: For SERIAL restrictors only, unnecessary if you only have one GRS TOS Restrictor, the PORT will be detected automatically; In other cases, check the system to find the correct port number, if ignored, it will attempt to auto-detect the port.
 
-Additional parameters are available and vary depending on the hardware.  
+Additional parameters are available and vary depending on the hardware.
 Please refer to the (restrictors and ratators section)[Restrictors And Rotators] or documented examples for details on these parameters and their specific requirements.
 
 Some hardware, like the servostik, can handle 2 restrictors per controller together, so changing one will also change the second, in this case if you set in the config, ex player 1 and player 2, and you move only player 1 the controller will move both anyway, so setting player 2 is optional in this case.
