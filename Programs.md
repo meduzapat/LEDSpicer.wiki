@@ -283,11 +283,11 @@ This program also detects other types of events including MOVE and others as wel
 
 This program  handles dynamic joystick & restrictor mode settings for:
 
-- USB Ultimarc UltraStik 360.
-- USB Ultimarc ServoStik.
-- USB GroovyGameGear GP-Wiz40 with rotary support.
-- USB GroovyGameGear GP-Wiz49 with 49-way support.
-- SERIAL GRS TOS Restrictor.
+- [[USB Ultimarc UltraStik 360|Restrictors-And-Rotators#ultrastik-360]].
+- [[USB Ultimarc ServoStik|Restrictors-And-Rotators#servostik]].
+- [[USB GroovyGameGear GP-Wiz40 with rotary support||Restrictors-And-Rotators#groovygamegear-gp-wiz49]].
+- [[USB GroovyGameGear GP-Wiz49 with 49-way support|Restrictors-And-Rotators#groovygamegear-gp-wiz40rotox]].
+- [[SERIAL GRS TOS Restrictor|Restrictors-And-Rotators#grs-tos-restrictor]].
 
 ### Features:
 - Sets joystick encoder modes.
@@ -350,7 +350,7 @@ Some hardware, like the servostik, can handle 2 restrictors per controller toget
 		<map player="1" joystick="1" id="1"/>
 		<map player="2" joystick="1" id="2"/>
 	</restrictor>
-	<!-- TOS428 Restrictor controller serial device -->
+	<!-- GRS TOS Restrictor controller serial device -->
 	<!-- The TOS428 supports up to 4 restrictors per encoder!-->
 	<restrictor name="TOS428">
 		<map player="1" joystick="1" id="1"/>
