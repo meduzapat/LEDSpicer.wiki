@@ -465,6 +465,10 @@ command2
 command1|command2
 command1|command2
 ```
+or in a single message:
+```sh
+echo "command1|command2" | nc -u -q 0 localhost 16162
+```
 you can send several messages separated by `|`
 The 1st command will turn the element or group ON, the second time will turn it OFF.
 ***
