@@ -65,6 +65,8 @@ See [Devices](Devices) for additional details.
 ## Documentation
 
 - [Installation](Installing-LEDSpicer)
+- Migration:
+  - [ver: 0.7.0+ - Data File: 1.0 → 1.1](Migration-1.0-to-1.1)
 - [Programs and Basics](Programs)
 - [Glossary](Glossary)
 - [Configuration](Configuration)
