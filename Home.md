@@ -60,8 +60,8 @@ See [Devices](Devices) for additional details.
 - Solenoid handling with timed power delivery
 - Compatible with most Linux distributions, Raspberry Pi, and MiSTer FPGA
 
-[![](https://www.youtube.com/watch?v=DbuePBl1W0Y)
-[![Demo Video](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID)
+[![Demo Video](https://img.youtube.com/vi/DbuePBl1W0Y/0.jpg)](https://www.youtube.com/watch?v=DbuePBl1W0Y)
+
 ## Documentation
 
 - [Installation](Installing-LEDSpicer)
