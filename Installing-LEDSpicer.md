@@ -1,338 +1,339 @@
 # Building and Installing LEDSpicer
 
-## Install from the PPA or build from source code.
+## Installation Options
 
-### Install from PPA (Ubuntu and derivatives only)
+### Install from PPA (Ubuntu/Debian)
+
 Follow the [PPA tutorial](https://launchpad.net/~meduzapat/+archive/ubuntu/ledspicer).
 
-## Install from generated packages in GitHub.
-You will find pre-compiled packages at the bottom of the lasted release [here](https://github.com/meduzapat/LEDSpicer/releases/latest) 
-Just download:
-* **(Mandatory)** The main program ledspicer_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have an ADAlight based hardware ledspicer-adalight_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have a Howler Controller ledspicer-howler_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have a LedWiz Controller ledspicer-ledwiz32_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have a NanoLed Controller ledspicer-nanoled_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have a PacDrive Controller ledspicer-pacdrive_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have a PacLed64 Controller ledspicer-pacled64_X.Y.Z-S_amd64.deb
-* _(optional)_ Only if you have an Ultimate IO Controller ledspicer-ultimaio_X.Y.Z-S_amd64.deb
+### Install from Source
 
-## Upgrading from already compiled directory from source.
-To upgrade LEDSpicer from a .gz file, start over from [get the code](#get-the-code) step.
-To upgrade LEDSpicer from git, you only need to:
-- cd into the directly where you previously compiled LEDSpicer `cd ledspicer`
-- pull changes `git pull`
-- follow [Prepare tools](#prepare-tools)
+Two methods available:
+1. **Interactive Install Script** (recommended) - Guided setup with automatic dependency handling
+2. **Manual CMake Build** - Direct control over build configuration
 
-## Install from source
+---
 
-### Assumptions
-- Updated OS supporting C++11
-- Updated libraries
-- Installation directories:
-    - `prefix=/usr`
-    - Configs are located in `/etc`
+## Interactive Install Script (Recommended)
 
-_These assumptions are for this example, please adjust the values for your system, you can use any place you find convenient for your `prefix` and `etc` directories._
+The install script provides a guided installation experience with whiptail dialogs.
 
-### Needed programs and libraries
+### Requirements
 
-#### Essential:
-- `build-essential` (with a C++11 compiler)
-- `pkg-config`
-- `autoconf` (autotools)
-- `libtool` (name may differ for other distributions)
-- `aclocal`
+- `whiptail` (pre-installed on Debian/Ubuntu)
+- `git` (to clone the repository)
 
-*Note: Distros may or may not install these programs by default. If not, refer to the error/solution section.*
-
-#### Libraries:
-- `libusb-1.0`
-- `tinyxml2 6.0`
-- `libpthread-stubs0-dev`
-- `libpulse-dev` (for PulseAudio plugin)
-- `libasound2-dev` (for AlsaAudio plugin)
-- `libpigpio-dev` (for RaspberryPi plugin)
-
-Debian/Ubuntu-based systems can install them using:
-```sh
-sudo apt install build-essential pkg-config libtool libtinyxml2-dev libusb-1.0-0-dev libpthread-stubs0-dev -y
-# optional for pulseaudio plugin:
-sudo apt install libpulse-dev -y
-# optional for pipewire plugin (still BETA):
-sudo apt install libpipewire-0.3-dev -y
-# optional for raspberry GPIO plugin:
-sudo apt install pigpio -y
-```
-## Compiling
-### Get the code
-There are two recommended ways to get the code:
-
-1. **Using Git (Recommended):**
-
-   Install Git if it's not already installed:
-
-   ```sh
-   sudo apt install git -y
-   ```
-
-   Clone the code locally:
-
-   ```sh
-   git clone https://github.com/meduzapat/LEDSpicer.git
-   ```
-
-2. **Download the tar.gz File and Decompress:**
-
-   You can also download the tar.gz file from the following link and decompress it:
-
-   [Download LEDSpicer Latest Release](https://github.com/meduzapat/LEDSpicer/archive/refs/tags/latest.tar.gz)
-
-   After downloading, decompress the file using:
-
-   ```sh
-   wget https://github.com/meduzapat/LEDSpicer/archive/refs/tags/latest.tar.gz
-   tar -xvzf latest.tar.gz
-   ```
-
-**Note:** Replace `latest` with the actual version number if needed.
-
-_Both methods will retrieve the same code; choose the one you prefer._
-
-### Prepare tools
-
-#### 1. Run autogen to generate configure script.
-
-```sh
-cd LEDSpicer # (or whatever the name you used to get the source code)
-./autogen.sh
+### Quick Start
+```bash
+git clone https://github.com/meduzapat/LEDSpicer.git
+cd LEDSpicer
+./install.sh
 ```
 
-#### 2. Then run configure, the prefix and systconf can be other directories.
+### Script Features
 
-I just used the most common ones.
-You will need to add here any LED controller hardware you want to include (you can add multiple controllers)
+The script guides you through:
 
-##### LED controllers.
-- `--enable-nanoled` Enables the output plugin nanoled \[default=no]
-- `--enable-pacdrive` Enables the output plugin pacdrive \[default=no]
-- `--enable-pacled64` Enables the output plugin pacled64 \[default=no]
-- `--enable-ultimateio` Enables the output plugin ultimateio \[default=no]
-- `--enable-ledwiz32` Enables the output plugin ledwiz32 \[default=no]
-- `--enable-howler` Enables the output plugin WolfWare Tech Holder \[default=no]
-- `--enable-raspberrypi` Enables the output plugin RaspberryPi GPIO (only on That platform) \[default=no]
-- `--enable-adalight` Enables the output plugin Adalight \[default=no]
+1. **Platform Selection** - x86_64, ARM32, ARM64, or MiSTer FPGA
+2. **Device Selection** - Choose which LED controllers to enable
+3. **Audio Backend** - PulseAudio and/or ALSA for audio-reactive animations
+4. **Installation Paths** - Customize prefix and config directories
+5. **Dependency Installation** - Automatically detects and installs missing packages
+6. **Post-Install Configuration**:
+   - Creates skeleton configuration file
+   - Installs udev rules for USB permissions
+   - Updates systemd service with correct user ID
 
-##### MiSTer Systems.
+### Supported Package Managers
 
-If you are compiling for MiSTer FPGA systems, you will need to enable the mister-flag, this will change the logic in `processlookup` to coordinate with the MiSTer menu and cores.
-- `--enable-mister` Enables the MiSTer mode for mister systems.
+The script automatically translates package names for:
+- **apt** (Debian/Ubuntu)
+- **dnf** (Fedora/RHEL)
+- **pacman** (Arch Linux)
+- **zypper** (openSUSE)
 
-For more details, run `./configure --help`
+### Upgrading
 
-Run:
-```sh
-./configure CXXFLAGS='-g0 -O3' --prefix=/usr --sysconfdir=/etc 
-```
-_Don't forget to add the devices here._
-
-##### Possible errors.
-
-- Error:
-```sh
-./autogen.sh 
-configure.ac:24: error: possibly undefined macro: AC_LIBTOOL_DLOPEN
-      If this token and others are legitimate, please use m4_pattern_allow.
-      See the Autoconf documentation.
-autoreconf: /usr/bin/autoconf failed with exit status: 1
-```
-- Solution:
-```sh
-apt install libtool
-```
-- Error:
-```
-bash: pkg-config: command not found
-```
-- Solution:
-```sh
-apt install pkg-config
-```
-- error:
-```sh
-configure: error: pigpio.h header not found.
-```
-- Solution:
-install the raspberry library.
-
-- Error:
-```
-./autogen.sh
-configure.ac:1: error: Autoconf version 2.71 or higher is required
-```
-- Solution:
-Edit the file configure.ac and in the first line replace 2.71 with 2.69
-```
-nano configure.ac
+To upgrade an existing installation:
+```bash
+cd LEDSpicer
+git pull
+./install.sh
 ```
 
-- Error (same for any other library):
-```sh
-checking for PTHREADSTUBS... no
-configure: error: pthread development library not found.
-```
-- Solution:
-```sh
-apt install libpthread-stubs0-dev
+The script detects existing CMake settings and offers to reuse them.
+
+---
+
+## Manual CMake Build
+
+For users who prefer direct control over the build process.
+
+### Dependencies
+
+#### Required
+
+| Package (apt) | Package (dnf) | Package (pacman) | Description |
+|---------------|---------------|------------------|-------------|
+| `build-essential` | `gcc-c++ make` | `base-devel` | C++ compiler and make |
+| `cmake` | `cmake` | `cmake` | Build system |
+| `pkg-config` | `pkgconf` | `pkgconf` | Package configuration |
+| `libtinyxml2-dev` | `tinyxml2-devel` | `tinyxml2` | XML parsing (v6.0+) |
+| `libusb-1.0-0-dev` | `libusb1-devel` | `libusb` | USB device access |
+
+#### Optional
+
+| Package (apt) | Purpose |
+|---------------|---------|
+| `libpulse-dev` | PulseAudio audio plugin |
+| `libasound2-dev` | ALSA audio plugin |
+| `pigpio` | Raspberry Pi GPIO support |
+| `libgtest-dev` | Unit tests |
+
+**Debian/Ubuntu:**
+```bash
+sudo apt install build-essential cmake pkg-config libtinyxml2-dev libusb-1.0-0-dev
+# Optional:
+sudo apt install libpulse-dev libasound2-dev
 ```
 
-- Error:
-```
-configure: error: libpulse development library not found.
-```
-- Solution:
-This is due to the missing sound library (same for ALSA) if you want pulse audio plugin, install the library (is on the section #libraries)
-if you don't want any audio plugins add this to the end of configure:
-```
---disable-pulseaudio  --disable-alsaaudio
-```
-- Error: missing or incorrect tinyxml2 library:
-- Solution:
-Check the version of tinyxml, it should be 6 or more
-use this command to find it:
-```sh
-pkg-config --short-errors --modversion tinyxml2
+### Get the Source
+```bash
+git clone https://github.com/meduzapat/LEDSpicer.git
+cd LEDSpicer
 ```
 
-If you get an error, go back to step #1 and check that you don't missed anything, or contact me on Discord, FB or by email (check footer).
+Or download from [releases](https://github.com/meduzapat/LEDSpicer/releases/latest).
 
-#### 3. Compile and Install.
-
-Compile running:
-```sh
-make
+### Configure
+```bash
+mkdir build && cd build
+cmake .. [OPTIONS]
 ```
 
-Install running:
-```sh
+#### CMake Options
+
+**Installation Paths:**
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-DCMAKE_INSTALL_PREFIX` | `/usr/local` | Installation prefix |
+| `-DCMAKE_INSTALL_SYSCONFDIR` | `/etc` | Configuration directory |
+
+**Build Flags:**
+| Flags | Purpose |
+|-------|---------|
+| `-DCMAKE_CXX_FLAGS='-g0 -O3'` | Production (optimized, no debug symbols) |
+| `-DCMAKE_CXX_FLAGS='-g3 -O0 -Wall'` | Development (debug symbols, warnings) |
+
+**LED Controllers:**
+| Option | Description |
+|--------|-------------|
+| `-DENABLE_NANOLED=ON` | Ultimarc NanoLed |
+| `-DENABLE_PACDRIVE=ON` | Ultimarc PAC Drive |
+| `-DENABLE_PACLED64=ON` | Ultimarc PacLed64 |
+| `-DENABLE_ULTIMATEIO=ON` | Ultimarc Ultimate I/O |
+| `-DENABLE_LEDWIZ32=ON` | GroovyGameGear Led-Wiz 32 |
+| `-DENABLE_HOWLER=ON` | WolfWare Tech Howler |
+| `-DENABLE_ADALIGHT=ON` | Adalight serial devices |
+| `-DENABLE_RASPBERRYPI=ON` | Raspberry Pi GPIO |
+
+**Audio Backends:**
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-DENABLE_PULSEAUDIO` | `ON` | PulseAudio support |
+| `-DENABLE_ALSAAUDIO` | `ON` | ALSA support |
+
+**Special Modes:**
+| Option | Description |
+|--------|-------------|
+| `-DENABLE_MISTER=ON` | MiSTer FPGA platform support |
+| `-DENABLE_DRY_RUN=ON` | Testing without hardware |
+| `-DENABLE_TESTS=ON` | Build unit tests |
+
+**Example:**
+```bash
+cmake .. \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+  -DENABLE_ULTIMATEIO=ON \
+  -DENABLE_PACLED64=ON \
+  -DENABLE_PULSEAUDIO=ON
+```
+
+**Production Example:**
+```bash
+cmake .. \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+  -DCMAKE_CXX_FLAGS='-g0 -O3' \
+  -DENABLE_ULTIMATEIO=ON \
+  -DENABLE_PULSEAUDIO=ON
+```
+
+**Development Example:**
+```bash
+cmake .. \
+  -DCMAKE_INSTALL_PREFIX=/usr/local \
+  -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+  -DCMAKE_CXX_FLAGS='-g3 -O0 -Wall' \
+  -DENABLE_ULTIMATEIO=ON \
+  -DENABLE_TESTS=ON \
+  -DENABLE_DRY_RUN=ON
+```
+
+### Build and Install
+```bash
+make -j$(nproc)
 sudo make install
+sudo ldconfig
 ```
 
-#### 4. Set rights for normal users.
-_this step is optional if you want to run as ROOT, ROOT already have access to the USB, inputs and everything_
+---
 
-##### Add your user to users and input groups.
+## Post-Installation Setup
 
-```sh
-sudo usermod -aG users user #replace user with your username
-sudo usermod -aG input user #replace user with your username
+### User Permissions
+
+Add your user to required groups:
+```bash
+# USB device access
+sudo usermod -aG users $USER
+sudo usermod -aG input $USER
+
+# Serial devices (Adalight)
+sudo usermod -aG dialout $USER
+
+# Raspberry Pi GPIO
+sudo usermod -aG gpio $USER
 ```
-if you are using serial devices like some ADA hardware add this:
-```sh
-sudo usermod -aG dialout user #replace user with your username
-```
-For Raspbery Pi if you are using the GPIO your user need to be in the gpio group:
-```sh
-sudo usermod -aG gpio user #replace user with your username (ex pi)
-```
 
-##### Copy 21-ledspicer.rules rules file.
+Log out and back in for group changes to take effect.
 
-```sh
+### Udev Rules
+
+Install udev rules for non-root USB access:
+```bash
 sudo cp /usr/share/doc/ledspicer/examples/21-ledspicer.rules /etc/udev/rules.d/
-sudo chmod 744 /etc/udev/rules.d/21-ledspicer.rules
-sudo udevadm control --reload-rules && udevadm trigger
+sudo udevadm control --reload-rules
+sudo udevadm trigger
 ```
 
-#### 5. Copy and edit config.
+### Configuration File
 
-```sh
-sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc
+Create or copy the configuration file:
+```bash
+sudo cp /usr/share/doc/ledspicer/examples/ledspicer.conf /etc/
 ```
 
-Now you need to edit your config file with your hardware values or use [LEDSpicerUI](https://github.com/meduzapat/LEDSpicerUI) (very experimental) to create one for you.
-Follow [this guide](https://sourceforge.net/p/ledspicer/wiki/Configuration/) if you need help.
+Edit `/etc/ledspicer.conf` with your hardware configuration. See [Configuration](Configuration) for details.
 
-#### 6. Tests.
+### Systemd Service
 
-After this you will be all set, to test the program run this:
-```sh
+The install process creates a systemd service file. If using PulseAudio, update the user ID in the service file:
+```bash
+# Check your user ID
+id -u
+
+# Edit service file if UID differs from 1000
+sudo nano /usr/lib/systemd/system/ledspicerd.service
+# Change /run/user/1000/ to /run/user/YOUR_UID/
+
+sudo systemctl daemon-reload
+```
+
+Start and enable the service:
+```bash
+sudo systemctl start ledspicerd
+sudo systemctl enable ledspicerd
+```
+
+---
+
+## Testing
+
+Verify installation:
+```bash
+# Version info
 ledspicerd -v
-```
 
-and to test the configuration run:
-```sh
+# Dump configuration
 ledspicerd -d
+
+# Test a profile
+ledspicerd -p default
 ```
 
-to test a profile run:
-```sh
-ledspicerd -p default  # change default with any other profile.
-```
+---
 
 ## Uninstalling
 
-Then from the installation directory:
-```sh
+From the build directory:
+```bash
 sudo make uninstall
 ```
 
-## (Very Optional) Running as Root at boot.
-If you really want to run ledspicerd at boot AS root you can use the service file I added to the example's directory, just keep in mind that the pulseaudio plugin will not work on a multi-user environment.
-```sh
-sudo cp /usr/share/doc/ledspicer/examples/ledspicerd.service /etc/systemd/system
-sudo systemctl enable ledspicerd.service
-```
-After that, ledspicerd will load on boot as root.
-You can start/stop or restart it with:
-```sh
-sudo service ledspicerd start
-sudo service ledspicerd stop
-sudo service ledspicerd restart
+---
+
+## Troubleshooting
+
+### TinyXML2 Version
+
+LEDSpicer requires TinyXML2 version 6.0 or higher:
+```bash
+pkg-config --modversion tinyxml2
 ```
 
-## Issues
-### Stretch based retropie
-I found that on raspberry pi based systems sometimes the libraries are not at the last version, for example the tinyxml2 provided is 4.x and ledspicer needs 6.x
-To solve this, you can download the tinyxml code and compile it over the other and then edit the tinyxml2.pc file to match the version and new path, or get an already compiled package for rpi.
-[For more details click here](https://sourceforge.net/p/ledspicer/wiki/Issues%20with%20tinyxml2%20on%20retroarch/)
-### Running LEDSpicer as root
-I found an issue if you run the program as root, the pulseaudio plugin gets no input, that is because the user and root are different users, I'm working to solve this by added the user ID on the config and relax the running user to that user, but for now the only two solutions are: run the program as the user, or run pulseaudio system-wide.
-### Running LEDSpicer as non-root
-If you run the program as a normal user, you will need to give rights to your user to access any hardware you want to use, USB is mandatory, then inputs devices if you use the input plugins, if you get an error about not opening a device most likely is rights or wrong config.
-### Raspberry Pi
-If you encounter this error while running the program as a normal user:
+If your distribution provides an older version, compile TinyXML2 from source.
+
+### PulseAudio as Non-Root
+
+The PulseAudio plugin requires access to the user's PulseAudio socket. The systemd service file includes configuration for this, but ensure:
+
+1. The `userId` in `ledspicer.conf` matches your user
+2. The service file references the correct `/run/user/UID/pulse/native` path
+
+### Raspberry Pi GPIO Access
+
+If you encounter permission errors:
 ```txt
-Initializing Device Raspberry PI GPIO
-2024-09-12 03:25:07 initCheckPermitted: 
-+---------------------------------------------------------+
-|Sorry, you don't have permission to run this program.    |
-|Try running as root, e.g. precede the command with sudo. |
-+---------------------------------------------------------+
-
-
-Program terminated by error: Failed to initialized Raspberry PI GPIO
+Sorry, you don't have permission to run this program.
+Try running as root, e.g. precede the command with sudo.
 ```
-This occurs because your user does not have access to the GPIO hardware. Running the program as root (using `sudo`) is a quick solution, but you can also create a udev rule to allow members of the `gpio` group to access `/dev/mem` without requiring root privileges.
 
-To do this, follow these steps:
-1. **Create a udev rule:**
-    Open a new udev rule file in the editor:
-    ```sh
-    sudo nano /etc/udev/rules.d/99-dev-mem.rules
-    ```
-2. Add the following line:
-    ```txt
-    SUBSYSTEM=="mem", KERNEL=="mem", GROUP="gpio", MODE="0660"
-    ```
-3. Reload the udev rules or reboot:
-    To apply the changes immediately, run:
-    ```sh
-    sudo udevadm control --reload-rules
-    sudo udevadm trigger
-    ```
-    Alternatively, you can reboot the system:
-    ```sh
-    sudo reboot
-    ```
-    These steps should grant the necessary permissions for your user to access the GPIO hardware without running the program as root.
+Create a udev rule for `/dev/mem` access:
+```bash
+sudo nano /etc/udev/rules.d/99-dev-mem.rules
+```
+
+Add:
+```
+SUBSYSTEM=="mem", KERNEL=="mem", GROUP="gpio", MODE="0660"
+```
+
+Reload rules:
+```bash
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+### USB Device Not Found
+
+1. Verify udev rules are installed
+2. Check device is connected: `lsusb`
+3. Verify permissions: `ls -la /dev/bus/usb/`
+4. Try replugging the device after installing udev rules
+
+### Build Errors
+
+**Missing CMake:**
+```bash
+sudo apt install cmake
+```
+
+**Missing pkg-config:**
+```bash
+sudo apt install pkg-config
+```
+
+**Library not found:**
+Check that all required development packages are installed. The interactive install script handles this automatically.
