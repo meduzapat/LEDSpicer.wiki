@@ -79,19 +79,36 @@ Pre-built packages are available for several Linux distributions through communi
 
 - ✅ Fastest installation (pre-built binaries)
 - ✅ Automatic updates with system
-- ✅ All device plugins included
-- ⚠️ Fixed configuration, standard paths only
+- ⚠️ Raspberry Pi GPIO plugin not available (missing pigpio library)
+
+**Available plugins:**
+
+| Package | Device |
+|---------|--------|
+| `ledspicer-nanoled` | Ultimarc NanoLed |
+| `ledspicer-pacdrive` | Ultimarc PAC Drive |
+| `ledspicer-pacled64` | Ultimarc PacLed64 |
+| `ledspicer-ultimateio` | Ultimarc Ultimate I/O |
+| `ledspicer-ledwiz32` | GroovyGameGear Led-Wiz 32 |
+| `ledspicer-howler` | WolfWare Tech Howler |
+| `ledspicer-adalight` | Adalight serial devices |
 
 ### Ubuntu / Debian / Raspbian (PPA)
 
-The PPA provides packages for Ubuntu and compatible Debian-based systems including Raspbian.
+The PPA provides packages for Ubuntu and compatible Debian-based systems.
 
-**Supported distributions:** Ubuntu (Focal 20.04+), Linux Mint, Pop!_OS, Raspbian/Raspberry Pi OS
+**Supported distributions:** Ubuntu (all active LTS releases), Linux Mint, Pop!_OS, Raspbian/Raspberry Pi OS
 
 ```bash
 sudo add-apt-repository ppa:meduzapat/ledspicer
 sudo apt update
-sudo apt install ledspicer
+sudo apt install ledspicer ledspicer-<plugin>
+```
+
+Example installing with Ultimate I/O and PacLed64:
+
+```bash
+sudo apt install ledspicer ledspicer-ultimateio ledspicer-pacled64
 ```
 
 For systems without `add-apt-repository`:
@@ -115,7 +132,13 @@ The COPR repository provides packages for Fedora and compatible RPM-based distri
 
 ```bash
 sudo dnf copr enable meduzapat/ledspicer
-sudo dnf install ledspicer
+sudo dnf install ledspicer ledspicer-<plugin>
+```
+
+Example installing with Ultimate I/O and PacLed64:
+
+```bash
+sudo dnf install ledspicer ledspicer-ultimateio ledspicer-pacled64
 ```
 
 For more information, visit the [COPR page](https://copr.fedorainfracloud.org/coprs/meduzapat/ledspicer/).
@@ -131,15 +154,24 @@ LEDSpicer is available in the Arch User Repository (AUR).
 Using an AUR helper (e.g., `yay`, `paru`):
 
 ```bash
-yay -S ledspicer
+yay -S ledspicer ledspicer-<plugin>
+```
+
+Example installing with Ultimate I/O and PacLed64:
+
+```bash
+yay -S ledspicer ledspicer-ultimateio ledspicer-pacled64
 ```
 
 Or manually:
 
 ```bash
 git clone https://aur.archlinux.org/ledspicer.git
-cd ledspicer
-makepkg -si
+git clone https://aur.archlinux.org/ledspicer-ultimateio.git
+git clone https://aur.archlinux.org/ledspicer-pacled64.git
+cd ledspicer && makepkg -si && cd ..
+cd ledspicer-ultimateio && makepkg -si && cd ..
+cd ledspicer-pacled64 && makepkg -si
 ```
 
 For more information, visit the [AUR package page](https://aur.archlinux.org/packages/ledspicer).
@@ -332,6 +364,11 @@ sudo udevadm trigger
 ```
 
 ### Configuration File
+
+**Back up any existing configuration first:**
+```bash
+sudo cp /etc/ledspicer.conf /etc/ledspicer.conf.bak
+```
 
 Create or copy the configuration file:
 
