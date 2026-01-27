@@ -7,7 +7,6 @@ LEDSpicer 0.7.0 introduces configuration version 1.1 with breaking changes. Exis
 | Change | 1.0 | 1.1 |
 |--------|-----|-----|
 | Version attribute | `version="1.0"` | `version="1.1"` |
-| Black color reference | `backgroundColor="Black"` | `backgroundColor="Off"` |
 | Forward bouncing | `direction="ForwardBouncing"` | `direction="Forward" bouncer="True"` |
 | Backward bouncing | `direction="BackwardBouncing"` | `direction="Backward" bouncer="True"` |
 | Input maps structure | `<map>` directly under input | `<map>` wrapped in `<maps>` |
